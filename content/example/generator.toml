@@ -1,0 +1,320 @@
+# The example pack's world: a placeholder that shows every engine system
+# in one place. Rolling meadow with oaks, flowers and mushrooms, ponds
+# and a sea, boulders and logs, near-surface caves and crystal spires.
+# One biome, one tree species; the stage library is the engine's
+# (docs/systems/generation.md), a game adds its own through
+# lithium_gen::GeneratorRegistry. The seed is a session setting.
+
+[[stage]]
+kind = "relief"
+continent_wavelength_m = 2400
+sea_floor_cm = -1800
+lowland_cm = 350
+upland_cm = 2600
+warp_wavelength_m = 520
+warp_cm = 7000
+mountain_region_wavelength_m = 1000
+mountain_region_permille = 450
+mountain_wavelength_m = 380
+mountain_cm = 18500
+mountain_octaves = 3
+valley_wavelength_m = 900
+valley_width_permille = 90
+valley_depth_cm = 1800
+valley_floor_cm = 150
+plateau_wavelength_m = 650
+plateau_cm = 1400
+terrace_wavelength_m = 450
+terrace_step_cm = 450
+spawn_radius_m = 0
+spawn_height_cm = 450
+origin_x_m = 6500
+origin_z_m = -3500
+spawn_search_m = 3000
+spawn_slope_permille = 500
+crag_wavelength_m = 520
+crag_permille = 450
+crag_step_cm = 3000
+canyon_wavelength_m = 1100
+canyon_region_wavelength_m = 1700
+canyon_region_permille = 220
+canyon_width_permille = 40
+canyon_depth_cm = 3500
+canyon_floor_cm = 300
+chasm_wavelength_m = 700
+chasm_region_wavelength_m = 1300
+chasm_region_permille = 200
+chasm_width_cm = 500
+chasm_depth_cm = 4000
+chasm_floor_cm = 300
+
+
+[[stage]]
+kind = "strata"
+bands = ["stone"]
+band_thickness_cm = 110
+band_warp_cm = 150
+cliff_slope_permille = 1300
+cliff_depth_cm = 80
+steep_slope_permille = 800
+beach_cm = 120
+karst = "stone"
+karst_region_permille = 0
+rock = "stone"
+soil = "grass"
+subsoil = "dirt"
+beach = "sand"
+scree = "gravel"
+
+[[stage]]
+kind = "biomes"
+temperature_wavelength_m = 600
+moisture_wavelength_m = 500
+weirdness_wavelength_m = 450
+temperature_bias_permille = 0
+spread_permille = [1700, 2000, 1800]
+lapse_permille = 1100
+lapse_base_cm = 3000
+shore_wetness_permille = 400
+shore_height_cm = 250
+blend_permille = 120
+grass_scale_permille = 350
+spawn = ""
+spawn_radius_m = 0
+lava = ""
+
+[stage.regions]
+cell_m = 700
+jitter_permille = 900
+blend_m = 150
+warp_cm = 15000
+warp_wavelength_m = 900
+shape_warp_wavelength_m = 260
+micro_cm = 50
+micro_wavelength_m = 6
+
+[[stage.regions.landform]]
+name = "plains"
+kind = "plains"
+amplitude_cm = 250
+amplitude_min_cm = 100
+octaves = 5
+gain_permille = 500
+warp_cm = 4000
+flatten_permille = 1000
+wavelength_m = 400
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "rolling"
+kind = "rolling"
+amplitude_cm = 3000
+amplitude_min_cm = 1200
+octaves = 6
+gain_permille = 500
+warp_cm = 4000
+flatten_permille = 0
+wavelength_m = 150
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "knolls"
+kind = "knolls"
+amplitude_cm = 1400
+amplitude_min_cm = 600
+octaves = 4
+gain_permille = 500
+warp_cm = 1500
+flatten_permille = 0
+wavelength_m = 110
+share_permille = 500
+size = 50
+pools_permille = 0
+reach_cm = 600
+
+
+[[stage.biome]]
+name = "meadow"
+temperature_permille = 0
+moisture_permille = 0
+weirdness_permille = 0
+ground = "grass"
+soil = "dirt"
+trees_permille = 115
+shrubs_permille = 0
+mushrooms_permille = 20
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = ""
+
+[stage.biome.grass]
+density_permille = 950
+height_min = 4
+height_max = 20
+materials = ["grass_blade_dark", "grass_blade", "grass_blade_light"]
+dry_permille = 20
+dry = "dry_grass"
+flowers_permille = 45
+flowers = ["flower_red", "flower_yellow", "flower_violet", "flower_white", "flower_blue"]
+understorey_permille = 500
+understorey = "clover"
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [14, 22]
+reed = ""
+reed_head = ""
+reed_head_permille = 0
+
+[stage.biome.landforms]
+knolls = 25
+plains = 35
+rolling = 40
+
+[[stage]]
+kind = "caves"
+max_lod = 0
+max_depth_cm = 1300
+threshold_ppm = 12000
+tunnel_wavelength_cm = 4200
+tunnel_squash_permille = 1700
+cavern_wavelength_cm = 7000
+cavern_squash_permille = 2400
+cavern_level_permille = 420
+cavern_gain = 12
+region_wavelength_m = 260
+region_start_permille = 400
+region_full_permille = 750
+roof_cm = 300
+fade_cm = 500
+floor_cm = -12000
+floor_fade_cm = 1000
+lava_level_cm = -9000
+
+[[stage]]
+kind = "flora"
+coarse_hide_permille = 6000
+meadow_ramp = ["grass_blade_dark", "grass_blade", "grass_blade_light"]
+meadow_flowers = ["flower_red", "flower_yellow"]
+meadow_dry = "dry_grass"
+pebbles = ["gravel", "stone"]
+mushroom_cap = "mushroom"
+mushroom_stem = "mushroom_stem"
+
+[[stage]]
+kind = "props"
+cell_cm = 1000
+reach_cm = 520
+boulder_permille = 30
+slope_boulder_permille = 300
+boulder_max_slope_permille = 1100
+boulder_radius_cm = [45, 110]
+outcrop_permille = 700
+outcrop_radius_cm = [90, 190]
+moss_permille = 150
+forest_moss_permille = 800
+log_permille = 150
+log_max_slope_permille = 350
+log_half_length_cm = [110, 210]
+log_radius_cm = [22, 36]
+log = "wood"
+moss = "moss"
+speckle = "gravel"
+
+[[stage]]
+kind = "trees"
+tree_cell_cm = 900
+shrub_cell_cm = 450
+
+[[stage.species]]
+name = "oak"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [10, 20]
+cluster_size = [6, 9]
+leaf_materials = ["leaves", "leaves_light", "leaves_deep"]
+colour_variation_permille = 600
+wood = "wood"
+height_cm = [750, 1150]
+trunk_radius_cm = [18, 32]
+crown_radius_cm = [360, 480]
+branches = [6, 8]
+twigs = [3, 5]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [100, 300]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+meadow = 1
+
+# Size classes: each oak draws one by its weight, then its height within
+# the class's factors on the species' own range. Delete the blocks for
+# oaks of one size.
+[[stage.species.size]]
+name = "sapling"
+weight = 10
+height_permille = [250, 400]
+trunk_permille = 400
+crown_permille = 400
+leaf_permille = 800
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+height_permille = [500, 700]
+trunk_permille = 650
+crown_permille = 700
+
+[[stage.species.size]]
+name = "mature"
+weight = 50
+height_permille = [900, 1100]
+
+[[stage.species.size]]
+name = "veteran"
+weight = 15
+height_permille = [1200, 1400]
+trunk_permille = 1500
+crown_permille = 1300
+
+[[stage]]
+kind = "water"
+sea = true
+sea_level_cm = 0
+lakes_per_km2 = 24
+lake_radius_min_cm = 800
+lake_radius_max_cm = 1800
+lake_depth_min_cm = 150
+lake_depth_max_cm = 450
+outlet_percent = 0
+outlet_head_cm = 50
+outlet_width_cm = 250
+outlet_run_cm = 1400
+lake_cell_m = 128
+lake_lobe_permille = 150
+rim_margin_cm = 15
+water = "water"
+bed = "sand"
+
+[[stage]]
+kind = "scatter"
+material = "crystal"
+cell_cm = 1600
+chance_permille = 300
+radius_min_cm = 30
+radius_max_cm = 90
+height_min_cm = 150
+height_max_cm = 500
+salt = 0

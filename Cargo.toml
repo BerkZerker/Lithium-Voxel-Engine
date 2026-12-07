@@ -1,0 +1,96 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/lithium-core",
+    "crates/lithium-gen",
+    "crates/lithium-render",
+    "crates/lithium-stream",
+    "crates/lithium-sim",
+    "crates/lithium-content",
+    "crates/lithium-audio",
+    "crates/lithium-entity",
+    "crates/lithium-net",
+    "crates/lithium-server",
+    "crates/lithium-app",
+    "examples/mod-sample",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+authors = ["Sam Berkebile"]
+repository = "https://github.com/BerkZerker/Lithium-Voxel-Engine"
+readme = "README.md"
+keywords = ["voxel", "ray-tracing", "game-engine", "wgpu", "gamedev"]
+categories = ["game-engines", "rendering::engine", "graphics"]
+
+[workspace.dependencies]
+lithium-core = { path = "crates/lithium-core", version = "0.1.0" }
+lithium-gen = { path = "crates/lithium-gen", version = "0.1.0" }
+lithium-render = { path = "crates/lithium-render", version = "0.1.0" }
+lithium-stream = { path = "crates/lithium-stream", version = "0.1.0" }
+lithium-sim = { path = "crates/lithium-sim", version = "0.1.0" }
+lithium-content = { path = "crates/lithium-content", version = "0.1.0" }
+lithium-audio = { path = "crates/lithium-audio", version = "0.1.0", default-features = false }
+lithium-entity = { path = "crates/lithium-entity", version = "0.1.0" }
+lithium-net = { path = "crates/lithium-net", version = "0.1.0" }
+
+glam = { version = "0.34", features = ["bytemuck"] }
+bytemuck = { version = "1.25", features = ["derive", "min_const_generics"] }
+rayon = "1.12"
+anyhow = "1"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+clap = { version = "4", features = ["derive"] }
+wgpu = { version = "30.0.1", features = ["wgsl", "vulkan"] }
+winit = "0.30.13"
+egui = "0.36.2"
+egui-wgpu = "0.36.2"
+egui-winit = "0.36.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+notify = "8"
+pollster = "1"
+# Machine settings file location.
+directories = "6"
+# Pure-Rust libm (no `arch` feature): bit-exact sin/cos for the generator.
+libm = { version = "0.2.16", default-features = false }
+# Content packs: material tables and definitions as TOML data.
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+# The A/B panel's "save to pack": edit a pack's TOML keys in place, comments
+# and layout kept.
+toml_edit = "0.25"
+# Sound: kira without its default features (no D-Bus realtime priority, which
+# needs libdbus on Linux, and only the decoders content packs use: Ogg Vorbis,
+# WAV PCM, FLAC, MP3); `cpal` comes with lithium-audio's `playback` feature.
+kira = { version = "=0.12.5", default-features = false, features = ["ogg", "vorbis", "wav", "pcm", "flac", "mp3"] }
+fundsp = { version = "=0.23.0", default-features = false, features = ["std"] }
+cpal = "=0.18.2"
+hound = "=3.5.1"
+# Streaming worker thread priority (Linux `setpriority`).
+libc = "=0.2.190"
+# kira takes positions as mint vectors.
+mint = "0.5.9"
+# Multiplayer transport (docs/systems/networking.md): reliable and
+# unreliable channels over UDP with netcode.io; no async runtime.
+renet = "=2.0.0"
+renet_netcode = "=2.0.0"
+# The dedicated server's Ctrl+C (save, then stop).
+ctrlc = "=3.5.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# Our own crates get light optimisation in debug so tests (brute-force
+# raycasts, chunk generation) run in reasonable time; dependencies get full
+# optimisation because we never step into them.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

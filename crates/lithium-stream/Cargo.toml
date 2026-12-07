@@ -1,0 +1,22 @@
+[package]
+name = "lithium-stream"
+description = "Lithium world streaming: distance-ordered chunk generation on the engine's work pool, budgeted insertion, eviction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+lithium-core.workspace = true
+lithium-gen.workspace = true
+glam.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+lithium-gen = { workspace = true, features = ["testutil"] }
+lithium-core = { workspace = true, features = ["testutil"] }

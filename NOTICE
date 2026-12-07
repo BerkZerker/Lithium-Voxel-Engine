@@ -1,0 +1,28 @@
+Lithium
+Copyright 2026 Sam Berkebile
+
+This product includes software developed by Sam Berkebile
+(https://github.com/BerkZerker).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). Any
+redistribution, in source or binary form, must carry this NOTICE file,
+as section 4(d) of the License requires.
+
+Third-party components
+----------------------
+
+AMD FidelityFX Super Resolution (FSR 1 and FSR 3)
+  The fsr*.wgsl shaders in crates/lithium-render/shaders are WGSL ports of
+  shaders from the AMD FidelityFX SDK.
+  Copyright (c) Advanced Micro Devices, Inc. Licensed under the MIT License;
+  the full notice is in crates/lithium-render/shaders/fsr1.wgsl.
+
+Silkscreen font
+  Copyright 2001 The Silkscreen Project Authors.
+  Licensed under the SIL Open Font License 1.1;
+  see crates/lithium-content/pack/fonts/.
+
+Chakra Petch font
+  Copyright 2018 The Chakra Petch Project Authors.
+  Licensed under the SIL Open Font License 1.1;
+  see crates/lithium-content/pack/fonts/.

@@ -1,0 +1,78 @@
+# The example pack's items: what the hotbar and the inventory (E) hold
+# (docs/systems/gui.md, docs/systems/extending.md "The HUD and items").
+# Presentation and input only: items name materials, tools and gusts by
+# name and never reach a save or a world hash.
+#
+# kind: material (left removes with the brush, right places it), break
+# (a tools.toml preset: left breaks; `tool` defaults to the name), flatten
+# (left levels the ground, right lays a slab of the last material),
+# objects (right picks up an object, or cuts the brush region into one and
+# carries it; carrying, left throws and right drops), torch, ignite, gust (`gust` names a tools.toml gust), build (the
+# building tool: right drag lays a patterns.toml pattern, left click
+# removes a piece; Q switches snap and free). Optional: label (default: the name
+# with spaces), icon (a short text drawn on the slot instead of a
+# material's swatch or the label's first letters). The inventory lists
+# the categories in the order they first appear.
+
+# The hotbar (keys 1 to 9); the player's own is kept in hud.toml beside
+# settings.toml. "" is an empty slot.
+hotbar = ["stone", "dirt", "grass", "sand", "wood", "glass", "build", "water", "pickaxe"]
+
+item = [
+    # Blocks
+    { name = "stone", category = "Blocks", kind = "material" },
+    { name = "dirt", category = "Blocks", kind = "material" },
+    { name = "grass", category = "Blocks", kind = "material" },
+    { name = "sand", category = "Blocks", kind = "material" },
+    { name = "gravel", category = "Blocks", kind = "material" },
+    { name = "snow", category = "Blocks", kind = "material" },
+    { name = "ice", category = "Blocks", kind = "material" },
+    { name = "mud", category = "Blocks", kind = "material" },
+    { name = "moss", category = "Blocks", kind = "material" },
+    { name = "limestone", category = "Blocks", kind = "material" },
+    { name = "sandstone", category = "Blocks", kind = "material" },
+
+    # Wood and leaves
+    { name = "wood", category = "Wood and leaves", kind = "material" },
+    { name = "bark", category = "Wood and leaves", kind = "material" },
+    { name = "plank", category = "Wood and leaves", kind = "material" },
+    { name = "leaves", category = "Wood and leaves", kind = "material" },
+    { name = "dark_leaves", category = "Wood and leaves", kind = "material" },
+
+    # Plants
+    { name = "grass_blade", category = "Plants", kind = "material" },
+    { name = "flower_red", category = "Plants", kind = "material" },
+    { name = "flower_yellow", category = "Plants", kind = "material" },
+    { name = "mushroom", category = "Plants", kind = "material" },
+
+    # Building
+    { name = "polished_stone", category = "Building", kind = "material" },
+    { name = "mortar", category = "Building", kind = "material" },
+    { name = "glass", category = "Building", kind = "material" },
+    { name = "stained_glass_red", category = "Building", kind = "material" },
+    { name = "stained_glass_green", category = "Building", kind = "material" },
+    { name = "stained_glass_blue", category = "Building", kind = "material" },
+    { name = "crystal", category = "Building", kind = "material" },
+    { name = "glow", category = "Building", kind = "material" },
+    { name = "iron", category = "Building", kind = "material" },
+    { name = "gold", category = "Building", kind = "material" },
+    { name = "copper", category = "Building", kind = "material" },
+
+    # Liquids
+    { name = "water", category = "Liquids", kind = "material" },
+
+    # Tools
+    { name = "pickaxe", category = "Tools", kind = "break" },
+    { name = "shovel", category = "Tools", kind = "break" },
+    { name = "axe", category = "Tools", kind = "break" },
+    { name = "trowel", category = "Tools", kind = "break" },
+    { name = "flatten", category = "Tools", kind = "flatten", icon = "Fl" },
+    { name = "objects", category = "Tools", kind = "objects", icon = "Ob" },
+    { name = "build", category = "Tools", kind = "build", label = "building", icon = "Bd" },
+
+    # World
+    { name = "torch", category = "World", kind = "torch" },
+    { name = "ignite", category = "World", kind = "ignite", label = "fire" },
+    { name = "gust", category = "World", kind = "gust", gust = "blast" },
+    { name = "updraft", category = "World", kind = "gust", gust = "updraft" },
+]

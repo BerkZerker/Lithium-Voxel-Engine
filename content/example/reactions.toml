@@ -1,0 +1,4 @@
+# Heat and material reactions (docs/systems/heat.md, heat-math.md). The
+# example pack has none: no [heat] table means no heat field, no
+# [[reaction]] rows mean no reactions rule. A pack ships this file even
+# empty.

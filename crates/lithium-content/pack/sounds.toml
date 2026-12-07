@@ -1,0 +1,1706 @@
+# The default pack's sounds (docs/systems/audio.md, extending.md "Sound"):
+# the footsteps' cadence and softening, per material absorption,
+# transmission and event sounds, ambience categories, and rule, tool and
+# named event sounds. Each sound names its procedural voice. The pack
+# ships no samples; a pack that does adds [sample_set.NAME] tables, names
+# a set with samples = "NAME" on a sound (the procedural voice is the
+# fallback), and lists every file in sounds/LICENSES.toml (CC0 or CC BY
+# only).
+
+[defaults]
+absorption = [0.1, 0.1, 0.1]
+transmission = [0.05, 0.02, 0.01]
+
+[defaults.footstep]
+procedural = "step"
+hardness = 0.5
+
+[defaults.impact]
+procedural = "knock"
+hardness = 0.5
+
+[defaults.break]
+procedural = "crumble"
+hardness = 0.5
+
+[defaults.dig]
+procedural = "scrape"
+hardness = 0.5
+
+[defaults.place]
+procedural = "knock"
+hardness = 0.4
+
+[footsteps]
+step_hz = 1.5
+step_hz_per_mps = 0.3
+step_hz_max = 3.5
+min_speed_mps = 0.4
+first_step = 0.5
+stop_s = 0.2
+speed_tau_s = 0.12
+land_air_s = 0.18
+land_fall_mps = 3.0
+full_speed_mps = 8.0
+gain_db = [-13.0, -1.0]
+land_gain_db = [-6.0, 3.0]
+foot_db = 0.6
+tone_hz = [3200.0, 7500.0]
+attack_ms = 4.0
+max_s = 0.45
+
+[material.ash]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.2, 0.08, 0.02]
+
+[material.ash.footstep]
+procedural = "step"
+grit = 0.3
+hardness = 0.1
+
+[material.ash.impact]
+procedural = "knock"
+hardness = 0.06
+
+[material.ash.break]
+procedural = "crumble"
+grit = 0.3
+hardness = 0.1
+
+[material.ash.dig]
+procedural = "scrape"
+grit = 0.3
+hardness = 0.1
+
+[material.ash.place]
+procedural = "knock"
+hardness = 0.05
+
+[material.bark]
+absorption = [0.2, 0.15, 0.12]
+transmission = [0.15, 0.05, 0.02]
+
+[material.bark.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.bark.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.bark.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.bark.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.bark.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.bark_stripped]
+absorption = [0.2, 0.15, 0.12]
+transmission = [0.15, 0.05, 0.02]
+
+[material.bark_stripped.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.bark_stripped.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.bark_stripped.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.bark_stripped.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.bark_stripped.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.bark_light]
+absorption = [0.2, 0.15, 0.12]
+transmission = [0.15, 0.05, 0.02]
+
+[material.bark_light.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.bark_light.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.bark_light.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.bark_light.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.bark_light.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.charcoal]
+absorption = [0.25, 0.3, 0.35]
+transmission = [0.15, 0.05, 0.02]
+
+[material.charcoal.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.charcoal.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.charcoal.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.charcoal.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.charcoal.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.clover]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.clover.footstep]
+procedural = "swish"
+
+[material.clover.impact]
+procedural = "swish"
+
+[material.clover.break]
+procedural = "swish"
+size = 1.0
+
+[material.clover.dig]
+procedural = "swish"
+
+[material.clover.place]
+procedural = "swish"
+
+[material.copper]
+absorption = [0.01, 0.01, 0.02]
+transmission = [0.01, 0.002, 0.0005]
+
+[material.copper.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.copper.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.copper.break]
+procedural = "shatter"
+
+[material.copper.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.copper.place]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.dark_leaves]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.dark_leaves.footstep]
+procedural = "swish"
+
+[material.dark_leaves.impact]
+procedural = "swish"
+
+[material.dark_leaves.break]
+procedural = "swish"
+size = 1.0
+
+[material.dark_leaves.dig]
+procedural = "swish"
+
+[material.dark_leaves.place]
+procedural = "swish"
+
+[material.dirt]
+absorption = [0.15, 0.25, 0.35]
+transmission = [0.05, 0.01, 0.002]
+
+[material.dirt.footstep]
+procedural = "step"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt.impact]
+procedural = "knock"
+hardness = 0.21
+
+[material.dirt.break]
+procedural = "crumble"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt.dig]
+procedural = "scrape"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt.place]
+procedural = "knock"
+hardness = 0.18
+
+[material.dirt_loose]
+absorption = [0.15, 0.25, 0.35]
+transmission = [0.05, 0.01, 0.002]
+
+[material.dirt_loose.footstep]
+procedural = "step"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt_loose.impact]
+procedural = "knock"
+hardness = 0.21
+
+[material.dirt_loose.break]
+procedural = "crumble"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt_loose.dig]
+procedural = "scrape"
+grit = 0.2
+hardness = 0.35
+
+[material.dirt_loose.place]
+procedural = "knock"
+hardness = 0.18
+
+[material.dry_grass]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.dry_grass.footstep]
+procedural = "swish"
+
+[material.dry_grass.impact]
+procedural = "swish"
+
+[material.dry_grass.break]
+procedural = "swish"
+size = 1.0
+
+[material.dry_grass.dig]
+procedural = "swish"
+
+[material.dry_grass.place]
+procedural = "swish"
+
+[material.flower_blue]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_blue.footstep]
+procedural = "swish"
+
+[material.flower_blue.impact]
+procedural = "swish"
+
+[material.flower_blue.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_blue.dig]
+procedural = "swish"
+
+[material.flower_blue.place]
+procedural = "swish"
+
+[material.flower_pink]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_pink.footstep]
+procedural = "swish"
+
+[material.flower_pink.impact]
+procedural = "swish"
+
+[material.flower_pink.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_pink.dig]
+procedural = "swish"
+
+[material.flower_pink.place]
+procedural = "swish"
+
+[material.flower_red]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_red.footstep]
+procedural = "swish"
+
+[material.flower_red.impact]
+procedural = "swish"
+
+[material.flower_red.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_red.dig]
+procedural = "swish"
+
+[material.flower_red.place]
+procedural = "swish"
+
+[material.flower_violet]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_violet.footstep]
+procedural = "swish"
+
+[material.flower_violet.impact]
+procedural = "swish"
+
+[material.flower_violet.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_violet.dig]
+procedural = "swish"
+
+[material.flower_violet.place]
+procedural = "swish"
+
+[material.flower_white]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_white.footstep]
+procedural = "swish"
+
+[material.flower_white.impact]
+procedural = "swish"
+
+[material.flower_white.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_white.dig]
+procedural = "swish"
+
+[material.flower_white.place]
+procedural = "swish"
+
+[material.flower_yellow]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.flower_yellow.footstep]
+procedural = "swish"
+
+[material.flower_yellow.impact]
+procedural = "swish"
+
+[material.flower_yellow.break]
+procedural = "swish"
+size = 1.0
+
+[material.flower_yellow.dig]
+procedural = "swish"
+
+[material.flower_yellow.place]
+procedural = "swish"
+
+[material.glass]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.glass.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.glass.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.glass.break]
+procedural = "shatter"
+
+[material.glass.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.glass.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.gold]
+absorption = [0.01, 0.01, 0.02]
+transmission = [0.01, 0.002, 0.0005]
+
+[material.gold.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.gold.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.gold.break]
+procedural = "shatter"
+
+[material.gold.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.gold.place]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.grass]
+absorption = [0.2, 0.4, 0.55]
+transmission = [0.05, 0.01, 0.002]
+
+[material.grass.footstep]
+procedural = "step"
+grit = 0.1
+hardness = 0.3
+
+[material.grass.impact]
+procedural = "knock"
+hardness = 0.18
+
+[material.grass.break]
+procedural = "crumble"
+grit = 0.1
+hardness = 0.3
+
+[material.grass.dig]
+procedural = "scrape"
+grit = 0.1
+hardness = 0.3
+
+[material.grass.place]
+procedural = "knock"
+hardness = 0.15
+
+[material.grass_torn]
+absorption = [0.2, 0.4, 0.55]
+transmission = [0.05, 0.01, 0.002]
+
+[material.grass_torn.footstep]
+procedural = "step"
+grit = 0.1
+hardness = 0.3
+
+[material.grass_torn.impact]
+procedural = "knock"
+hardness = 0.18
+
+[material.grass_torn.break]
+procedural = "crumble"
+grit = 0.1
+hardness = 0.3
+
+[material.grass_torn.dig]
+procedural = "scrape"
+grit = 0.1
+hardness = 0.3
+
+[material.grass_torn.place]
+procedural = "knock"
+hardness = 0.15
+
+[material.grass_blade]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.grass_blade.footstep]
+procedural = "swish"
+
+[material.grass_blade.impact]
+procedural = "swish"
+
+[material.grass_blade.break]
+procedural = "swish"
+size = 1.0
+
+[material.grass_blade.dig]
+procedural = "swish"
+
+[material.grass_blade.place]
+procedural = "swish"
+
+[material.grass_blade_dark]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.grass_blade_dark.footstep]
+procedural = "swish"
+
+[material.grass_blade_dark.impact]
+procedural = "swish"
+
+[material.grass_blade_dark.break]
+procedural = "swish"
+size = 1.0
+
+[material.grass_blade_dark.dig]
+procedural = "swish"
+
+[material.grass_blade_dark.place]
+procedural = "swish"
+
+[material.grass_blade_light]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.95, 0.9, 0.85]
+
+[material.grass_blade_light.footstep]
+procedural = "swish"
+
+[material.grass_blade_light.impact]
+procedural = "swish"
+
+[material.grass_blade_light.break]
+procedural = "swish"
+size = 1.0
+
+[material.grass_blade_light.dig]
+procedural = "swish"
+
+[material.grass_blade_light.place]
+procedural = "swish"
+
+[material.gravel]
+absorption = [0.25, 0.4, 0.5]
+transmission = [0.08, 0.02, 0.004]
+
+[material.gravel.footstep]
+procedural = "step"
+grit = 1.0
+hardness = 0.6
+
+[material.gravel.impact]
+procedural = "knock"
+hardness = 0.36
+
+[material.gravel.break]
+procedural = "crumble"
+grit = 1.0
+hardness = 0.6
+
+[material.gravel.dig]
+procedural = "scrape"
+grit = 1.0
+hardness = 0.6
+
+[material.gravel.place]
+procedural = "knock"
+hardness = 0.3
+
+[material.ice]
+absorption = [0.01, 0.01, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.ice.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.ice.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.3
+
+[material.ice.break]
+procedural = "shatter"
+
+[material.ice.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.ice.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.3
+
+[material.iron]
+absorption = [0.01, 0.01, 0.02]
+transmission = [0.01, 0.002, 0.0005]
+
+[material.iron.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.iron.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.iron.break]
+procedural = "shatter"
+
+[material.iron.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.iron.place]
+procedural = "knock"
+hardness = 1.0
+ring = 1.0
+
+[material.leaves]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves.footstep]
+procedural = "swish"
+
+[material.leaves.impact]
+procedural = "swish"
+
+[material.leaves.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves.dig]
+procedural = "swish"
+
+[material.leaves.place]
+procedural = "swish"
+
+[material.leaves_deep]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_deep.footstep]
+procedural = "swish"
+
+[material.leaves_deep.impact]
+procedural = "swish"
+
+[material.leaves_deep.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_deep.dig]
+procedural = "swish"
+
+[material.leaves_deep.place]
+procedural = "swish"
+
+[material.leaves_light]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_light.footstep]
+procedural = "swish"
+
+[material.leaves_light.impact]
+procedural = "swish"
+
+[material.leaves_light.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_light.dig]
+procedural = "swish"
+
+[material.leaves_light.place]
+procedural = "swish"
+
+[material.leaves_magenta]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_magenta.footstep]
+procedural = "swish"
+
+[material.leaves_magenta.impact]
+procedural = "swish"
+
+[material.leaves_magenta.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_magenta.dig]
+procedural = "swish"
+
+[material.leaves_magenta.place]
+procedural = "swish"
+
+[material.leaves_orange]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_orange.footstep]
+procedural = "swish"
+
+[material.leaves_orange.impact]
+procedural = "swish"
+
+[material.leaves_orange.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_orange.dig]
+procedural = "swish"
+
+[material.leaves_orange.place]
+procedural = "swish"
+
+[material.leaves_red]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_red.footstep]
+procedural = "swish"
+
+[material.leaves_red.impact]
+procedural = "swish"
+
+[material.leaves_red.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_red.dig]
+procedural = "swish"
+
+[material.leaves_red.place]
+procedural = "swish"
+
+[material.leaves_yellow]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.leaves_yellow.footstep]
+procedural = "swish"
+
+[material.leaves_yellow.impact]
+procedural = "swish"
+
+[material.leaves_yellow.break]
+procedural = "swish"
+size = 1.0
+
+[material.leaves_yellow.dig]
+procedural = "swish"
+
+[material.leaves_yellow.place]
+procedural = "swish"
+
+[material.limestone]
+absorption = [0.03, 0.04, 0.06]
+transmission = [0.02, 0.005, 0.001]
+
+[material.limestone.footstep]
+procedural = "step"
+hardness = 0.85
+
+[material.limestone.impact]
+procedural = "knock"
+hardness = 0.85
+ring = 0.2
+
+[material.limestone.break]
+procedural = "crumble"
+hardness = 0.85
+
+[material.limestone.dig]
+procedural = "scrape"
+hardness = 0.85
+
+[material.limestone.place]
+procedural = "knock"
+hardness = 0.85
+
+[material.mortar]
+absorption = [0.03, 0.04, 0.06]
+transmission = [0.02, 0.005, 0.001]
+
+[material.mortar.footstep]
+procedural = "step"
+hardness = 0.8
+
+[material.mortar.impact]
+procedural = "knock"
+hardness = 0.8
+ring = 0.2
+
+[material.mortar.break]
+procedural = "crumble"
+hardness = 0.8
+
+[material.mortar.dig]
+procedural = "scrape"
+hardness = 0.8
+
+[material.mortar.place]
+procedural = "knock"
+hardness = 0.8
+
+[material.moss]
+absorption = [0.3, 0.5, 0.6]
+transmission = [0.05, 0.01, 0.002]
+
+[material.moss.footstep]
+procedural = "step"
+grit = 0.05
+hardness = 0.15
+
+[material.moss.impact]
+procedural = "knock"
+hardness = 0.09
+
+[material.moss.break]
+procedural = "crumble"
+grit = 0.05
+hardness = 0.15
+
+[material.moss.dig]
+procedural = "scrape"
+grit = 0.05
+hardness = 0.15
+
+[material.moss.place]
+procedural = "knock"
+hardness = 0.08
+
+[material.mud]
+absorption = [0.25, 0.4, 0.5]
+transmission = [0.08, 0.02, 0.004]
+
+[material.mud.footstep]
+procedural = "step"
+grit = 0.0
+hardness = 0.1
+
+[material.mud.impact]
+procedural = "knock"
+hardness = 0.06
+
+[material.mud.break]
+procedural = "crumble"
+grit = 0.0
+hardness = 0.1
+
+[material.mud.dig]
+procedural = "scrape"
+grit = 0.0
+hardness = 0.1
+
+[material.mud.place]
+procedural = "knock"
+hardness = 0.05
+
+[material.needles]
+absorption = [0.2, 0.4, 0.6]
+transmission = [0.9, 0.8, 0.6]
+
+[material.needles.footstep]
+procedural = "swish"
+
+[material.needles.impact]
+procedural = "swish"
+
+[material.needles.break]
+procedural = "swish"
+size = 1.0
+
+[material.needles.dig]
+procedural = "swish"
+
+[material.needles.place]
+procedural = "swish"
+
+[material.plank]
+absorption = [0.15, 0.1, 0.08]
+transmission = [0.15, 0.05, 0.02]
+
+[material.plank.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.plank.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.plank.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.plank.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.plank.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.plank_split]
+absorption = [0.15, 0.1, 0.08]
+transmission = [0.15, 0.05, 0.02]
+
+[material.plank_split.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.plank_split.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.plank_split.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.plank_split.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.plank_split.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.polished_stone]
+absorption = [0.01, 0.02, 0.03]
+transmission = [0.02, 0.005, 0.001]
+
+[material.polished_stone.footstep]
+procedural = "step"
+hardness = 1.0
+
+[material.polished_stone.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.2
+
+[material.polished_stone.break]
+procedural = "crumble"
+hardness = 1.0
+
+[material.polished_stone.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.polished_stone.place]
+procedural = "knock"
+hardness = 1.0
+
+[material.sand]
+absorption = [0.15, 0.35, 0.5]
+transmission = [0.06, 0.015, 0.003]
+
+[material.sand.footstep]
+procedural = "step"
+grit = 0.9
+hardness = 0.2
+
+[material.sand.impact]
+procedural = "knock"
+hardness = 0.12
+
+[material.sand.break]
+procedural = "crumble"
+grit = 0.9
+hardness = 0.2
+
+[material.sand.dig]
+procedural = "scrape"
+grit = 0.9
+hardness = 0.2
+
+[material.sand.place]
+procedural = "knock"
+hardness = 0.1
+
+[material.sandstone]
+absorption = [0.03, 0.04, 0.06]
+transmission = [0.02, 0.005, 0.001]
+
+[material.sandstone.footstep]
+procedural = "step"
+hardness = 0.8
+
+[material.sandstone.impact]
+procedural = "knock"
+hardness = 0.8
+ring = 0.2
+
+[material.sandstone.break]
+procedural = "crumble"
+hardness = 0.8
+
+[material.sandstone.dig]
+procedural = "scrape"
+hardness = 0.8
+
+[material.sandstone.place]
+procedural = "knock"
+hardness = 0.8
+
+[material.snow]
+absorption = [0.45, 0.6, 0.75]
+transmission = [0.2, 0.08, 0.02]
+
+[material.snow.footstep]
+procedural = "step"
+grit = 0.7
+hardness = 0.1
+
+[material.snow.impact]
+procedural = "knock"
+hardness = 0.06
+
+[material.snow.break]
+procedural = "crumble"
+grit = 0.7
+hardness = 0.1
+
+[material.snow.dig]
+procedural = "scrape"
+grit = 0.7
+hardness = 0.1
+
+[material.snow.place]
+procedural = "knock"
+hardness = 0.05
+
+[material.stained_glass_blue]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_blue.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_blue.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_blue.break]
+procedural = "shatter"
+
+[material.stained_glass_blue.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_blue.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_cyan]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_cyan.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_cyan.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_cyan.break]
+procedural = "shatter"
+
+[material.stained_glass_cyan.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_cyan.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_green]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_green.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_green.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_green.break]
+procedural = "shatter"
+
+[material.stained_glass_green.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_green.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_magenta]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_magenta.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_magenta.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_magenta.break]
+procedural = "shatter"
+
+[material.stained_glass_magenta.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_magenta.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_orange]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_orange.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_orange.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_orange.break]
+procedural = "shatter"
+
+[material.stained_glass_orange.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_orange.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_red]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_red.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_red.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_red.break]
+procedural = "shatter"
+
+[material.stained_glass_red.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_red.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_violet]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_violet.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_violet.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_violet.break]
+procedural = "shatter"
+
+[material.stained_glass_violet.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_violet.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_yellow]
+absorption = [0.03, 0.03, 0.02]
+transmission = [0.1, 0.03, 0.01]
+
+[material.stained_glass_yellow.footstep]
+procedural = "step"
+hardness = 0.95
+
+[material.stained_glass_yellow.impact]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stained_glass_yellow.break]
+procedural = "shatter"
+
+[material.stained_glass_yellow.dig]
+procedural = "scrape"
+hardness = 1.0
+
+[material.stained_glass_yellow.place]
+procedural = "knock"
+hardness = 1.0
+ring = 0.8
+
+[material.stone]
+absorption = [0.02, 0.03, 0.05]
+transmission = [0.02, 0.005, 0.001]
+
+[material.stone.footstep]
+procedural = "step"
+hardness = 0.9
+
+[material.stone.impact]
+procedural = "knock"
+hardness = 0.9
+ring = 0.2
+
+[material.stone.break]
+procedural = "crumble"
+hardness = 0.9
+
+[material.stone.dig]
+procedural = "scrape"
+hardness = 0.9
+
+[material.stone.place]
+procedural = "knock"
+hardness = 0.9
+
+[material.stone_shattered]
+absorption = [0.02, 0.03, 0.05]
+transmission = [0.02, 0.005, 0.001]
+
+[material.stone_shattered.footstep]
+procedural = "step"
+hardness = 0.9
+
+[material.stone_shattered.impact]
+procedural = "knock"
+hardness = 0.9
+ring = 0.2
+
+[material.stone_shattered.break]
+procedural = "crumble"
+hardness = 0.9
+
+[material.stone_shattered.dig]
+procedural = "scrape"
+hardness = 0.9
+
+[material.stone_shattered.place]
+procedural = "knock"
+hardness = 0.9
+
+[material.stone_cracked]
+absorption = [0.02, 0.03, 0.05]
+transmission = [0.02, 0.005, 0.001]
+
+[material.stone_cracked.footstep]
+procedural = "step"
+hardness = 0.9
+
+[material.stone_cracked.impact]
+procedural = "knock"
+hardness = 0.9
+ring = 0.2
+
+[material.stone_cracked.break]
+procedural = "crumble"
+hardness = 0.9
+
+[material.stone_cracked.dig]
+procedural = "scrape"
+hardness = 0.9
+
+[material.stone_cracked.place]
+procedural = "knock"
+hardness = 0.9
+
+[material.turf_dry]
+absorption = [0.2, 0.4, 0.55]
+transmission = [0.05, 0.01, 0.002]
+
+[material.turf_dry.footstep]
+procedural = "step"
+grit = 0.2
+hardness = 0.3
+
+[material.turf_dry.impact]
+procedural = "knock"
+hardness = 0.18
+
+[material.turf_dry.break]
+procedural = "crumble"
+grit = 0.2
+hardness = 0.3
+
+[material.turf_dry.dig]
+procedural = "scrape"
+grit = 0.2
+hardness = 0.3
+
+[material.turf_dry.place]
+procedural = "knock"
+hardness = 0.15
+
+[material.water]
+absorption = [0.01, 0.013, 0.02]
+transmission = [0.5, 0.3, 0.1]
+
+[material.water.footstep]
+procedural = "splash"
+size = 0.3
+
+[material.water.impact]
+procedural = "splash"
+size = 0.6
+
+[material.water.break]
+procedural = "splash"
+size = 0.5
+
+[material.water.dig]
+procedural = "splash"
+size = 0.4
+
+[material.water.place]
+procedural = "splash"
+size = 0.4
+
+[material.white_stone]
+absorption = [0.03, 0.04, 0.06]
+transmission = [0.02, 0.005, 0.001]
+
+[material.white_stone.footstep]
+procedural = "step"
+hardness = 0.9
+
+[material.white_stone.impact]
+procedural = "knock"
+hardness = 0.9
+ring = 0.2
+
+[material.white_stone.break]
+procedural = "crumble"
+hardness = 0.9
+
+[material.white_stone.dig]
+procedural = "scrape"
+hardness = 0.9
+
+[material.white_stone.place]
+procedural = "knock"
+hardness = 0.9
+
+[material.wood]
+absorption = [0.15, 0.1, 0.08]
+transmission = [0.15, 0.05, 0.02]
+
+[material.wood.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.wood.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.wood.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.wood.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.wood.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.wood_split]
+absorption = [0.15, 0.1, 0.08]
+transmission = [0.15, 0.05, 0.02]
+
+[material.wood_split.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.wood_split.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.wood_split.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.wood_split.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.wood_split.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[material.wood_dented]
+absorption = [0.15, 0.1, 0.08]
+transmission = [0.15, 0.05, 0.02]
+
+[material.wood_dented.footstep]
+procedural = "step"
+hardness = 0.7
+hollow = 0.6
+
+[material.wood_dented.impact]
+procedural = "knock"
+hardness = 0.6
+ring = 0.5
+
+[material.wood_dented.break]
+procedural = "crumble"
+hardness = 0.6
+splinter = 1.0
+
+[material.wood_dented.dig]
+procedural = "scrape"
+hardness = 0.6
+
+[material.wood_dented.place]
+procedural = "knock"
+hardness = 0.6
+ring = 0.4
+
+[category.birds]
+from = ["leaves"]
+driver = "birds"
+radius_m = 30.0
+gain_db = -32.0
+hero = false
+
+[category.birds.voice]
+procedural = "birds"
+
+[category.cave]
+source = "listener"
+driver = "cave"
+radius_m = 0.0
+gain_db = -31.0
+hero = false
+
+[category.cave.voice]
+procedural = "cave"
+
+[category.fire]
+materials = ["ember", "ember_dying"]
+driver = "fire"
+radius_m = 48.0
+gain_db = -19.0
+hero = true
+
+[category.fire.voice]
+procedural = "fire"
+
+[category.grass]
+materials = ["grass_blade", "grass_blade_light", "grass_blade_dark", "dry_grass", "clover", "flower_red", "flower_yellow", "flower_violet", "flower_pink", "flower_white", "flower_blue"]
+driver = "gust_rustle"
+radius_m = 14.0
+gain_db = -25.0
+hero = false
+
+[category.grass.voice]
+procedural = "grass"
+
+[category.insects]
+from = ["grass", "leaves"]
+driver = "insects"
+radius_m = 24.0
+gain_db = -30.0
+hero = false
+
+[category.insects.voice]
+procedural = "insects"
+
+[category.leaves]
+materials = ["leaves", "dark_leaves", "leaves_red", "leaves_orange", "leaves_yellow", "leaves_light", "leaves_deep", "leaves_magenta", "needles"]
+driver = "wind_rustle"
+radius_m = 48.0
+gain_db = -21.0
+hero = false
+
+[category.leaves.voice]
+procedural = "rustle"
+brightness = 0.7
+
+[category.shore]
+source = "shore"
+driver = "shore"
+radius_m = 32.0
+gain_db = -18.0
+hero = false
+
+[category.shore.voice]
+procedural = "lapping"
+
+[category.water_flow]
+source = "water_flux"
+driver = "flow"
+radius_m = 48.0
+gain_db = -14.0
+hero = true
+
+[category.water_flow.voice]
+procedural = "stream"
+
+[category.white_water]
+source = "foam"
+driver = "white_water"
+radius_m = 48.0
+gain_db = -12.0
+hero = false
+
+[category.white_water.voice]
+procedural = "whitewater"
+
+[category.wind]
+source = "listener"
+driver = "open_air"
+radius_m = 0.0
+gain_db = -24.0
+hero = false
+
+[category.wind.voice]
+procedural = "wind"
+
+# The air past a gliding player (lithium-audio `GlideRush`): louder and
+# brighter with airspeed.
+[category.glide]
+source = "listener"
+driver = "glide_rush"
+radius_m = 0.0
+gain_db = -20.0
+hero = false
+
+[category.glide.voice]
+procedural = "wind"
+
+[rule.fire_burn]
+appears = ["ash"]
+
+[rule.fire_burn.event]
+procedural = "hiss"
+
+[rule.fire_ignite]
+appears = ["ember"]
+
+[rule.fire_ignite.event]
+procedural = "ignite"
+
+[tool.pickaxe.event]
+procedural = "knock"
+hardness = 0.9
+ring = 0.5
+
+[tool.shovel.event]
+procedural = "scrape"
+grit = 0.4
+hardness = 0.3
+
+# The axe: a duller knock than the pickaxe (an edge into wood).
+[tool.axe.event]
+procedural = "knock"
+hardness = 0.6
+ring = 0.2
+
+[event.drip.sound]
+procedural = "drip"
+
+[event.cut.sound]
+procedural = "knock"
+hardness = 0.5
+
+[event.gust.sound]
+procedural = "whoosh"
+
+[event.splash.sound]
+procedural = "splash"
+size = 1.0
+
+[event.swish.sound]
+procedural = "swish"

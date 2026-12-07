@@ -1,0 +1,1696 @@
+# The engine test palette (`lithium_core::testutil::palette`):
+# the generic materials engine tests build their worlds from, at the ids
+# their recorded hashes were taken with (air to torch_flame_core, ids 0 to
+# 70). Test data owned by the engine: a content pack never reads it, and
+# a game changes its own `materials.toml` freely. Same format as a pack's
+# materials.toml: the order of the entries defines the ids.
+
+# id 0
+[[material]]
+name = "air"
+
+# id 1
+[[material]]
+name = "stone"
+albedo = [0.42, 0.43, 0.46]
+roughness = 0.9
+[material.physics]
+toughness = 48
+drain = 4.0
+halo = 0.25
+brittleness = 0.8
+decay_per_m = 0.9
+noise = 0.5
+density = 2600.0
+debris = "rigid"
+chunk = [0.35, 1.2]
+chunk_fraction = 0.25
+repose_deg = 37.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 2
+span_pieces = 6
+transmits = true
+conducts = true
+
+# id 2
+[[material]]
+name = "dirt"
+albedo = [0.4, 0.25, 0.14]
+roughness = 0.9
+[material.physics]
+toughness = 24
+drain = 1.0
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.15
+density = 1500.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 40.0
+cohesion_m = 0.5
+supports = true
+transmits = true
+conducts = true
+
+# id 3
+[[material]]
+name = "grass"
+albedo = [0.3, 0.45, 0.13]
+roughness = 0.9
+variation = 2.0
+flags = ["hue_shift", "shimmer"]
+[material.physics]
+toughness = 24
+drain = 1.1
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.2
+density = 1400.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 45.0
+cohesion_m = 0.8
+supports = true
+transmits = true
+conducts = true
+
+# id 4
+[[material]]
+name = "sand"
+albedo = [0.68, 0.6, 0.44]
+roughness = 0.9
+[material.physics]
+toughness = 12
+drain = 0.5
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.5
+noise = 0.05
+density = 1600.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 34.0
+cohesion_m = 0.0
+supports = true
+porous = 2
+transmits = true
+conducts = true
+
+# id 5
+[[material]]
+name = "wood"
+albedo = [0.34, 0.24, 0.16]
+roughness = 0.9
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 2.5
+halo = 0.15
+brittleness = 0.3
+decay_per_m = 0.85
+noise = 0.35
+grain = [0.35, 1.6]
+density = 600.0
+debris = "rigid"
+chunk = [0.3, 0.8]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 6
+[[material]]
+name = "leaves"
+albedo = [0.3, 0.5, 0.16]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 7
+[[material]]
+name = "water"
+albedo = [0.08, 0.22, 0.4]
+roughness = 0.05
+flags = ["liquid", "translucent"]
+tint = [1.0, 1.0, 1.0]
+absorption = [0.9, 0.12, 0.06]
+ior = 1.33
+reflectance = 0.020059317
+scattering = [0.2, 0.2, 0.2]
+body = [0.05, 0.8, 1.3]
+foam = [0.92, 0.96, 0.97]
+shallow = 2.0
+[material.physics]
+drain = 0.3
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.7
+noise = 0.0
+density = 1000.0
+debris = "inert"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+flows = true
+foam_threshold = 200
+foam_half_life = 20
+transmits = true
+conducts = true
+
+# id 8
+[[material]]
+name = "snow"
+albedo = [0.9, 0.92, 0.95]
+roughness = 0.6
+[material.physics]
+toughness = 12
+drain = 0.3
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.4
+noise = 0.1
+density = 350.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 38.0
+cohesion_m = 0.3
+supports = true
+transmits = true
+conducts = true
+
+# id 9
+[[material]]
+name = "flower_red"
+albedo = [0.85, 0.1, 0.08]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 10
+[[material]]
+name = "flower_yellow"
+albedo = [0.95, 0.8, 0.1]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 11
+[[material]]
+name = "gravel"
+albedo = [0.5, 0.45, 0.4]
+roughness = 0.9
+[material.physics]
+toughness = 12
+drain = 0.8
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.55
+noise = 0.3
+density = 1800.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 38.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 12
+[[material]]
+name = "grass_blade"
+albedo = [0.42, 0.6, 0.14]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 13
+[[material]]
+name = "glow"
+albedo = [1.0, 0.86, 0.62]
+roughness = 0.9
+emission = [8.0, 4.4, 1.6]
+flags = ["emissive"]
+[material.physics]
+toughness = 24
+drain = 3.0
+halo = 0.4
+brittleness = 1.0
+decay_per_m = 0.95
+noise = 0.6
+density = 2500.0
+debris = "shatter"
+chunk = [0.12, 2.0]
+chunk_fraction = 0.5
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 14
+[[material]]
+name = "dark_leaves"
+albedo = [0.14, 0.3, 0.2]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter", "flutter_b"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 15
+[[material]]
+name = "grass_blade_light"
+albedo = [0.62, 0.76, 0.22]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 16
+[[material]]
+name = "dry_grass"
+albedo = [0.72, 0.62, 0.3]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 17
+[[material]]
+name = "mushroom"
+albedo = [0.62, 0.27, 0.15]
+roughness = 0.9
+[material.physics]
+drain = 0.2
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.5
+noise = 0.1
+density = 300.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 18
+[[material]]
+name = "mushroom_stem"
+albedo = [0.84, 0.79, 0.68]
+roughness = 0.9
+[material.physics]
+drain = 0.2
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.5
+noise = 0.1
+grain = [0.6, 1.2]
+density = 300.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 19
+[[material]]
+name = "bark"
+albedo = [0.27, 0.22, 0.19]
+roughness = 0.9
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 1.5
+halo = 0.0625
+brittleness = 0.4
+decay_per_m = 0.7
+noise = 0.3
+grain = [0.5, 1.3]
+density = 500.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 20
+[[material]]
+name = "stone_cracked"
+albedo = [0.42, 0.43, 0.46]
+shade = 0.8
+roughness = 1.0
+[material.physics]
+toughness = 48
+drain = 4.0
+halo = 0.25
+brittleness = 0.8
+decay_per_m = 0.9
+noise = 0.5
+density = 2600.0
+debris = "rigid"
+chunk = [0.35, 1.2]
+chunk_fraction = 0.25
+repose_deg = 37.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 2
+span_pieces = 6
+transmits = true
+conducts = true
+
+# id 21
+[[material]]
+name = "stone_shattered"
+albedo = [0.42, 0.43, 0.46]
+shade = 0.62
+roughness = 1.0
+[material.physics]
+toughness = 48
+drain = 4.0
+halo = 0.25
+brittleness = 0.8
+decay_per_m = 0.9
+noise = 0.5
+density = 2600.0
+debris = "rigid"
+chunk = [0.35, 1.2]
+chunk_fraction = 0.25
+repose_deg = 37.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 2
+span_pieces = 6
+transmits = true
+conducts = true
+
+# id 22
+[[material]]
+name = "dirt_loose"
+albedo = [0.4, 0.25, 0.14]
+shade = 0.82
+roughness = 1.0
+[material.physics]
+toughness = 24
+drain = 1.0
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.15
+density = 1500.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 40.0
+cohesion_m = 0.5
+supports = true
+transmits = true
+conducts = true
+
+# id 23
+[[material]]
+name = "grass_torn"
+albedo = [0.4, 0.25, 0.14]
+shade = 0.95
+roughness = 1.0
+[material.physics]
+toughness = 24
+drain = 1.1
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.2
+density = 1400.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 45.0
+cohesion_m = 0.8
+supports = true
+transmits = true
+conducts = true
+
+# id 24
+[[material]]
+name = "wood_dented"
+albedo = [0.34, 0.24, 0.16]
+shade = 0.8
+roughness = 1.0
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 2.5
+halo = 0.15
+brittleness = 0.3
+decay_per_m = 0.85
+noise = 0.35
+grain = [0.35, 1.6]
+density = 600.0
+debris = "rigid"
+chunk = [0.3, 0.8]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 25
+[[material]]
+name = "wood_split"
+albedo = [0.34, 0.24, 0.16]
+shade = 0.62
+roughness = 1.0
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 2.5
+halo = 0.15
+brittleness = 0.3
+decay_per_m = 0.85
+noise = 0.35
+grain = [0.35, 1.6]
+density = 600.0
+debris = "rigid"
+chunk = [0.3, 0.8]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 26
+[[material]]
+name = "bark_stripped"
+albedo = [0.34, 0.24, 0.16]
+shade = 1.15
+roughness = 1.0
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 1.5
+halo = 0.0625
+brittleness = 0.4
+decay_per_m = 0.7
+noise = 0.3
+grain = [0.5, 1.3]
+density = 500.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 27
+[[material]]
+name = "mortar"
+albedo = [0.7, 0.68, 0.62]
+roughness = 0.9
+[material.physics]
+toughness = 24
+drain = 1.5
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.6
+noise = 0.3
+density = 1800.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 40.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+mortar = true
+
+# id 28
+[[material]]
+name = "plank"
+albedo = [0.58, 0.44, 0.29]
+roughness = 0.9
+[material.physics]
+toughness = 36
+drain = 2.0
+halo = 0.1
+brittleness = 0.3
+decay_per_m = 0.8
+noise = 0.25
+grain = [0.35, 1.6]
+density = 550.0
+debris = "rigid"
+chunk = [0.3, 0.8]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 4
+span_pieces = 12
+transmits = true
+conducts = true
+
+# id 29
+[[material]]
+name = "plank_split"
+albedo = [0.58, 0.44, 0.29]
+shade = 0.7
+roughness = 1.0
+[material.physics]
+toughness = 36
+drain = 2.0
+halo = 0.1
+brittleness = 0.3
+decay_per_m = 0.8
+noise = 0.25
+grain = [0.35, 1.6]
+density = 550.0
+debris = "rigid"
+chunk = [0.3, 0.8]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 4
+span_pieces = 12
+transmits = true
+conducts = true
+
+# id 30
+[[material]]
+name = "ember"
+albedo = [1.0, 0.42, 0.1]
+roughness = 0.9
+emission = [2.5, 0.65, 0.12]
+flags = ["emissive", "fire"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = false
+
+# id 31
+[[material]]
+name = "ember_dying"
+albedo = [0.42, 0.14, 0.05]
+roughness = 0.9
+emission = [0.9, 0.2, 0.03]
+flags = ["emissive", "fire"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = false
+
+# id 32
+[[material]]
+name = "ash"
+albedo = [0.27, 0.26, 0.25]
+roughness = 0.9
+[material.physics]
+toughness = 12
+drain = 0.2
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.4
+noise = 0.1
+density = 500.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 35.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 33
+[[material]]
+name = "charcoal"
+albedo = [0.07, 0.065, 0.06]
+roughness = 0.9
+[material.physics]
+toughness = 24
+drain = 0.8
+halo = 0.0625
+brittleness = 0.7
+decay_per_m = 0.6
+noise = 0.3
+density = 250.0
+debris = "rigid"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 34
+[[material]]
+name = "sapling"
+albedo = [0.38, 0.55, 0.2]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 35
+[[material]]
+name = "sapling_1"
+albedo = [0.34, 0.5, 0.19]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 36
+[[material]]
+name = "sapling_2"
+albedo = [0.3, 0.45, 0.18]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 37
+[[material]]
+name = "glass"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.02
+flags = ["translucent"]
+tint = [0.97, 0.99, 0.98]
+absorption = [0.0, 0.0, 0.0]
+ior = 1.5
+reflectance = 0.040000003
+[material.physics]
+toughness = 12
+drain = 2.0
+halo = 0.0625
+brittleness = 1.0
+decay_per_m = 0.9
+noise = 0.1
+density = 2500.0
+debris = "shatter"
+chunk = [0.1, 1.0]
+chunk_fraction = 0.2
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+cantilever_pieces = 1
+span_pieces = 4
+transmits = true
+conducts = true
+
+# id 38
+[[material]]
+name = "ice"
+albedo = [0.3, 0.36, 0.42]
+roughness = 0.15
+flags = ["translucent"]
+tint = [0.96, 0.98, 1.0]
+absorption = [0.6, 0.2, 0.08]
+ior = 1.31
+reflectance = 0.018009402
+scattering = [1.0, 1.0, 1.0]
+body = [0.3, 0.36, 0.42]
+[material.physics]
+toughness = 24
+drain = 1.5
+halo = 0.0625
+brittleness = 0.7
+decay_per_m = 0.85
+noise = 0.2
+density = 917.0
+debris = "shatter"
+chunk = [0.15, 1.0]
+chunk_fraction = 0.3
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 39
+[[material]]
+name = "stained_glass_red"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.02
+flags = ["translucent"]
+tint = [0.92, 0.06, 0.04]
+absorption = [0.0, 0.0, 0.0]
+ior = 1.5
+reflectance = 0.040000003
+[material.physics]
+toughness = 12
+drain = 2.0
+halo = 0.0625
+brittleness = 1.0
+decay_per_m = 0.9
+noise = 0.1
+density = 2500.0
+debris = "shatter"
+chunk = [0.1, 1.0]
+chunk_fraction = 0.2
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 40
+[[material]]
+name = "stained_glass_green"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.02
+flags = ["translucent"]
+tint = [0.08, 0.85, 0.1]
+absorption = [0.0, 0.0, 0.0]
+ior = 1.5
+reflectance = 0.040000003
+[material.physics]
+toughness = 12
+drain = 2.0
+halo = 0.0625
+brittleness = 1.0
+decay_per_m = 0.9
+noise = 0.1
+density = 2500.0
+debris = "shatter"
+chunk = [0.1, 1.0]
+chunk_fraction = 0.2
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 41
+[[material]]
+name = "stained_glass_blue"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.02
+flags = ["translucent"]
+tint = [0.06, 0.18, 0.92]
+absorption = [0.0, 0.0, 0.0]
+ior = 1.5
+reflectance = 0.040000003
+[material.physics]
+toughness = 12
+drain = 2.0
+halo = 0.0625
+brittleness = 1.0
+decay_per_m = 0.9
+noise = 0.1
+density = 2500.0
+debris = "shatter"
+chunk = [0.1, 1.0]
+chunk_fraction = 0.2
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 42
+[[material]]
+name = "glow_red"
+albedo = [1.0, 0.45, 0.4]
+roughness = 0.9
+emission = [9.0, 1.2, 0.8]
+flags = ["emissive"]
+[material.physics]
+toughness = 24
+drain = 3.0
+halo = 0.4
+brittleness = 1.0
+decay_per_m = 0.95
+noise = 0.6
+density = 2500.0
+debris = "shatter"
+chunk = [0.12, 2.0]
+chunk_fraction = 0.5
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 43
+[[material]]
+name = "glow_green"
+albedo = [0.5, 1.0, 0.5]
+roughness = 0.9
+emission = [1.0, 7.0, 1.2]
+flags = ["emissive"]
+[material.physics]
+toughness = 24
+drain = 3.0
+halo = 0.4
+brittleness = 1.0
+decay_per_m = 0.95
+noise = 0.6
+density = 2500.0
+debris = "shatter"
+chunk = [0.12, 2.0]
+chunk_fraction = 0.5
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 44
+[[material]]
+name = "glow_blue"
+albedo = [0.45, 0.6, 1.0]
+roughness = 0.9
+emission = [0.8, 1.8, 10.0]
+flags = ["emissive"]
+[material.physics]
+toughness = 24
+drain = 3.0
+halo = 0.4
+brittleness = 1.0
+decay_per_m = 0.95
+noise = 0.6
+density = 2500.0
+debris = "shatter"
+chunk = [0.12, 2.0]
+chunk_fraction = 0.5
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 45
+[[material]]
+name = "iron"
+albedo = [0.77, 0.78, 0.78]
+roughness = 0.35
+metallic = 1.0
+[material.physics]
+toughness = 72
+drain = 8.0
+halo = 0.0625
+brittleness = 0.6
+decay_per_m = 0.95
+noise = 0.2
+density = 7800.0
+debris = "rigid"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 46
+[[material]]
+name = "gold"
+albedo = [1.0, 0.86, 0.57]
+roughness = 0.2
+metallic = 1.0
+[material.physics]
+toughness = 72
+drain = 8.0
+halo = 0.0625
+brittleness = 0.6
+decay_per_m = 0.95
+noise = 0.2
+density = 19300.0
+debris = "rigid"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 47
+[[material]]
+name = "copper"
+albedo = [0.98, 0.82, 0.76]
+roughness = 0.3
+metallic = 1.0
+[material.physics]
+toughness = 72
+drain = 8.0
+halo = 0.0625
+brittleness = 0.6
+decay_per_m = 0.95
+noise = 0.2
+density = 8900.0
+debris = "rigid"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 48
+[[material]]
+name = "polished_stone"
+albedo = [0.3, 0.31, 0.34]
+roughness = 0.12
+[material.physics]
+toughness = 48
+drain = 4.0
+halo = 0.25
+brittleness = 0.8
+decay_per_m = 0.9
+noise = 0.5
+density = 2600.0
+debris = "rigid"
+chunk = [0.35, 1.2]
+chunk_fraction = 0.25
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 49
+[[material]]
+name = "limestone"
+albedo = [0.8, 0.76, 0.62]
+roughness = 0.9
+[material.physics]
+toughness = 48
+drain = 3.0
+halo = 0.2
+brittleness = 0.6
+decay_per_m = 0.85
+noise = 0.4
+density = 2400.0
+debris = "rigid"
+chunk = [0.3, 1.0]
+chunk_fraction = 0.25
+repose_deg = 36.0
+cohesion_m = 0.0
+supports = true
+porous = 1
+transmits = true
+conducts = true
+
+# id 50
+[[material]]
+name = "grass_blade_dark"
+albedo = [0.26, 0.42, 0.1]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 51
+[[material]]
+name = "clover"
+albedo = [0.22, 0.5, 0.16]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 52
+[[material]]
+name = "flower_violet"
+albedo = [0.55, 0.28, 0.85]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 53
+[[material]]
+name = "flower_pink"
+albedo = [0.95, 0.5, 0.7]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 54
+[[material]]
+name = "flower_white"
+albedo = [0.94, 0.94, 0.88]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 55
+[[material]]
+name = "flower_blue"
+albedo = [0.3, 0.45, 0.95]
+roughness = 0.9
+variation = 1.5
+flags = ["foliage", "blade"]
+[material.physics]
+drain = 0.02
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 1.0
+noise = 0.0
+density = 50.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+replaceable = true
+
+# id 56
+[[material]]
+name = "moss"
+albedo = [0.28, 0.46, 0.12]
+roughness = 0.9
+variation = 2.0
+flags = ["shimmer"]
+[material.physics]
+toughness = 24
+drain = 1.1
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.2
+density = 1400.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 45.0
+cohesion_m = 0.8
+supports = true
+transmits = true
+conducts = true
+
+# id 57
+[[material]]
+name = "mud"
+albedo = [0.25, 0.2, 0.14]
+roughness = 0.6
+[material.physics]
+toughness = 24
+drain = 0.8
+halo = 0.0625
+brittleness = 0.1
+decay_per_m = 0.5
+noise = 0.1
+density = 1700.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 30.0
+cohesion_m = 0.6
+supports = true
+transmits = true
+conducts = true
+
+# id 58
+[[material]]
+name = "turf_dry"
+albedo = [0.55, 0.5, 0.26]
+roughness = 0.9
+variation = 2.0
+flags = ["shimmer"]
+[material.physics]
+toughness = 24
+drain = 1.1
+halo = 0.0625
+brittleness = 0.2
+decay_per_m = 0.6
+noise = 0.2
+density = 1400.0
+debris = "granular"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 45.0
+cohesion_m = 0.8
+supports = true
+transmits = true
+conducts = true
+
+# id 59
+[[material]]
+name = "sandstone"
+albedo = [0.82, 0.62, 0.5]
+roughness = 0.9
+[material.physics]
+toughness = 48
+drain = 2.5
+halo = 0.2
+brittleness = 0.5
+decay_per_m = 0.8
+noise = 0.4
+density = 2300.0
+debris = "rigid"
+chunk = [0.3, 1.0]
+chunk_fraction = 0.25
+repose_deg = 36.0
+cohesion_m = 0.0
+supports = true
+porous = 1
+transmits = true
+conducts = true
+
+# id 60
+[[material]]
+name = "leaves_red"
+albedo = [0.78, 0.16, 0.08]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 61
+[[material]]
+name = "leaves_orange"
+albedo = [0.93, 0.45, 0.1]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter", "flutter_b"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 62
+[[material]]
+name = "leaves_yellow"
+albedo = [0.92, 0.76, 0.18]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 63
+[[material]]
+name = "leaves_light"
+albedo = [0.52, 0.7, 0.18]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter", "flutter_b"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 64
+[[material]]
+name = "leaves_deep"
+albedo = [0.18, 0.38, 0.12]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 65
+[[material]]
+name = "leaves_magenta"
+albedo = [0.82, 0.28, 0.58]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter", "flutter_b"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 66
+[[material]]
+name = "needles"
+albedo = [0.16, 0.34, 0.3]
+roughness = 0.9
+variation = 2.5
+flags = ["foliage", "tree", "flutter"]
+[material.physics]
+drain = 0.05
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.95
+noise = 0.0
+density = 100.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = false
+transmits = true
+conducts = false
+foliage_reach = 24
+
+# id 67
+[[material]]
+name = "bark_light"
+albedo = [0.78, 0.75, 0.68]
+roughness = 0.9
+flags = ["tree"]
+[material.physics]
+toughness = 36
+drain = 1.5
+halo = 0.0625
+brittleness = 0.4
+decay_per_m = 0.7
+noise = 0.3
+grain = [0.5, 1.3]
+density = 500.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 68
+[[material]]
+name = "torch_wood"
+albedo = [0.4, 0.27, 0.15]
+roughness = 0.9
+[material.physics]
+toughness = 12
+attached = true
+drain = 0.6
+halo = 0.0625
+brittleness = 0.4
+decay_per_m = 0.8
+noise = 0.2
+density = 600.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 69
+[[material]]
+name = "torch_flame"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.9
+emission = [36.0, 11.0, 1.6]
+flags = ["emissive", "flicker", "flame"]
+[material.physics]
+attached = true
+drain = 0.2
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.9
+noise = 0.0
+density = 300.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+
+# id 70
+[[material]]
+name = "torch_flame_core"
+albedo = [0.0, 0.0, 0.0]
+roughness = 0.9
+emission = [32.0, 24.0, 8.0]
+flags = ["emissive", "flicker", "flame"]
+[material.physics]
+attached = true
+drain = 0.2
+halo = 0.0625
+brittleness = 0.0
+decay_per_m = 0.9
+noise = 0.0
+density = 300.0
+debris = "vanish"
+chunk = [0.0, 1.0]
+chunk_fraction = 0.0
+repose_deg = 0.0
+cohesion_m = 0.0
+supports = true
+transmits = true
+conducts = true
+

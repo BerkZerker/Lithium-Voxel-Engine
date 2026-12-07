@@ -1,0 +1,170 @@
+# Items: what the hotbar and the inventory (E) hold
+# (docs/systems/gui.md, docs/systems/extending.md "The HUD and items").
+# Presentation and input only: items name materials, tools and gusts by
+# name and never reach a save or a world hash.
+#
+# kind: material (left removes with the brush, right places it), break
+# (a tools.toml preset: left breaks; `tool` defaults to the name), flatten
+# (left levels the ground, right lays a slab of the last material),
+# objects (right picks up an object, or cuts the brush region into one and
+# carries it; carrying, left throws and right drops), torch, ignite, gust (`gust` names a tools.toml gust), build (the
+# building tool: right drag lays a patterns.toml pattern, left click
+# removes a piece; Q switches snap and free). Optional: label (default: the name
+# with spaces), icon (a short text drawn on the slot instead of a
+# material's swatch or the label's first letters). The inventory lists
+# the categories in the order they first appear.
+
+# The default hotbar (keys 1 to 9); the player's own is kept in hud.toml
+# beside settings.toml. "" is an empty slot.
+hotbar = ["stone", "dirt", "grass", "sand", "wood", "leaves", "build", "water", "pickaxe"]
+
+item = [
+    # Blocks
+    { name = "stone", category = "Blocks", kind = "material" },
+    { name = "dirt", category = "Blocks", kind = "material" },
+    { name = "grass", category = "Blocks", kind = "material" },
+    { name = "sand", category = "Blocks", kind = "material" },
+    { name = "gravel", category = "Blocks", kind = "material" },
+    { name = "snow", category = "Blocks", kind = "material" },
+    { name = "ice", category = "Blocks", kind = "material" },
+    { name = "mud", category = "Blocks", kind = "material" },
+    { name = "moss", category = "Blocks", kind = "material" },
+    { name = "turf_dry", category = "Blocks", kind = "material" },
+    { name = "alpine_turf", category = "Blocks", kind = "material" },
+    { name = "jungle_floor", category = "Blocks", kind = "material" },
+    { name = "fairy_turf", category = "Blocks", kind = "material" },
+    { name = "mycelium", category = "Blocks", kind = "material" },
+    { name = "dune_sand", category = "Blocks", kind = "material" },
+    { name = "red_sand", category = "Blocks", kind = "material" },
+    { name = "limestone", category = "Blocks", kind = "material" },
+    { name = "sandstone", category = "Blocks", kind = "material" },
+    { name = "basalt", category = "Blocks", kind = "material" },
+    { name = "obsidian", category = "Blocks", kind = "material" },
+    { name = "dripstone", category = "Blocks", kind = "material" },
+    { name = "clay_red", category = "Blocks", kind = "material" },
+    { name = "clay_orange", category = "Blocks", kind = "material" },
+    { name = "clay_cream", category = "Blocks", kind = "material" },
+    { name = "clay_brown", category = "Blocks", kind = "material" },
+    { name = "volcanic_ash", category = "Blocks", kind = "material" },
+    { name = "ash", category = "Blocks", kind = "material" },
+    { name = "charcoal", category = "Blocks", kind = "material" },
+
+    # Ores and gems
+    { name = "ore_coal", category = "Ores and gems", kind = "material" },
+    { name = "ore_iron", category = "Ores and gems", kind = "material" },
+    { name = "ore_copper", category = "Ores and gems", kind = "material" },
+    { name = "ore_gold", category = "Ores and gems", kind = "material" },
+    { name = "ore_cobalt", category = "Ores and gems", kind = "material" },
+    { name = "iron", category = "Ores and gems", kind = "material" },
+    { name = "copper", category = "Ores and gems", kind = "material" },
+    { name = "gold", category = "Ores and gems", kind = "material" },
+    { name = "amethyst", category = "Ores and gems", kind = "material" },
+    { name = "emerald", category = "Ores and gems", kind = "material" },
+    { name = "sapphire", category = "Ores and gems", kind = "material" },
+    { name = "ruby", category = "Ores and gems", kind = "material" },
+    { name = "quartz", category = "Ores and gems", kind = "material" },
+    { name = "glow_crystal", category = "Ores and gems", kind = "material" },
+    { name = "glow_crystal_rose", category = "Ores and gems", kind = "material" },
+
+    # Wood and leaves
+    { name = "wood", category = "Wood and leaves", kind = "material" },
+    { name = "bark", category = "Wood and leaves", kind = "material" },
+    { name = "bark_light", category = "Wood and leaves", kind = "material" },
+    { name = "palm_wood", category = "Wood and leaves", kind = "material" },
+    { name = "wood_dead", category = "Wood and leaves", kind = "material" },
+    { name = "bark_fairy", category = "Wood and leaves", kind = "material" },
+    { name = "plank", category = "Wood and leaves", kind = "material" },
+    { name = "leaves", category = "Wood and leaves", kind = "material" },
+    { name = "dark_leaves", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_light", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_deep", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_red", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_orange", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_yellow", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_magenta", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_pink", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_lavender", category = "Wood and leaves", kind = "material" },
+    { name = "leaves_mint", category = "Wood and leaves", kind = "material" },
+    { name = "needles", category = "Wood and leaves", kind = "material" },
+    { name = "needles_snow", category = "Wood and leaves", kind = "material" },
+    { name = "needles_blue", category = "Wood and leaves", kind = "material" },
+    { name = "acacia_leaves", category = "Wood and leaves", kind = "material" },
+    { name = "jungle_leaves", category = "Wood and leaves", kind = "material" },
+    { name = "jungle_leaves_light", category = "Wood and leaves", kind = "material" },
+    { name = "willow_leaves", category = "Wood and leaves", kind = "material" },
+    { name = "palm_frond", category = "Wood and leaves", kind = "material" },
+    { name = "palm_frond_dark", category = "Wood and leaves", kind = "material" },
+
+    # Plants
+    { name = "grass_blade", category = "Plants", kind = "material" },
+    { name = "grass_blade_light", category = "Plants", kind = "material" },
+    { name = "grass_blade_dark", category = "Plants", kind = "material" },
+    { name = "grass_blade_gold", category = "Plants", kind = "material" },
+    { name = "grass_blade_jungle", category = "Plants", kind = "material" },
+    { name = "grass_blade_pink", category = "Plants", kind = "material" },
+    { name = "grass_blade_lilac", category = "Plants", kind = "material" },
+    { name = "grass_blade_alpine", category = "Plants", kind = "material" },
+    { name = "dry_grass", category = "Plants", kind = "material" },
+    { name = "clover", category = "Plants", kind = "material" },
+    { name = "fern", category = "Plants", kind = "material" },
+    { name = "fern_light", category = "Plants", kind = "material" },
+    { name = "reed", category = "Plants", kind = "material" },
+    { name = "vine", category = "Plants", kind = "material" },
+    { name = "cactus", category = "Plants", kind = "material" },
+    { name = "cactus_flower", category = "Plants", kind = "material" },
+    { name = "flower_red", category = "Plants", kind = "material" },
+    { name = "flower_yellow", category = "Plants", kind = "material" },
+    { name = "flower_orange", category = "Plants", kind = "material" },
+    { name = "flower_violet", category = "Plants", kind = "material" },
+    { name = "flower_pink", category = "Plants", kind = "material" },
+    { name = "flower_white", category = "Plants", kind = "material" },
+    { name = "flower_blue", category = "Plants", kind = "material" },
+    { name = "flower_glow", category = "Plants", kind = "material" },
+    { name = "flower_glow_pink", category = "Plants", kind = "material" },
+    { name = "mushroom", category = "Plants", kind = "material" },
+    { name = "mushroom_cap_red", category = "Plants", kind = "material" },
+    { name = "mushroom_cap_spots", category = "Plants", kind = "material" },
+    { name = "mushroom_cap_violet", category = "Plants", kind = "material" },
+    { name = "glowcap", category = "Plants", kind = "material" },
+    { name = "glow_moss", category = "Plants", kind = "material" },
+
+    # Building
+    { name = "polished_wood", category = "Building", kind = "material" },
+    { name = "polished_stone", category = "Building", kind = "material" },
+    { name = "white_stone", category = "Building", kind = "material" },
+    { name = "marble", category = "Building", kind = "material" },
+    { name = "onyx", category = "Building", kind = "material" },
+    { name = "glazed_tile", category = "Building", kind = "material" },
+    { name = "mortar", category = "Building", kind = "material" },
+    { name = "mirror", category = "Building", kind = "material" },
+    { name = "glass", category = "Building", kind = "material" },
+    { name = "stained_glass_red", category = "Building", kind = "material" },
+    { name = "stained_glass_orange", category = "Building", kind = "material" },
+    { name = "stained_glass_yellow", category = "Building", kind = "material" },
+    { name = "stained_glass_green", category = "Building", kind = "material" },
+    { name = "stained_glass_cyan", category = "Building", kind = "material" },
+    { name = "stained_glass_blue", category = "Building", kind = "material" },
+    { name = "stained_glass_violet", category = "Building", kind = "material" },
+    { name = "stained_glass_magenta", category = "Building", kind = "material" },
+    { name = "glow", category = "Building", kind = "material" },
+    { name = "glow_red", category = "Building", kind = "material" },
+    { name = "glow_green", category = "Building", kind = "material" },
+    { name = "glow_blue", category = "Building", kind = "material" },
+
+    # Liquids
+    { name = "water", category = "Liquids", kind = "material" },
+    { name = "lava", category = "Liquids", kind = "material" },
+
+    # Tools
+    { name = "pickaxe", category = "Tools", kind = "break" },
+    { name = "shovel", category = "Tools", kind = "break" },
+    { name = "axe", category = "Tools", kind = "break" },
+    { name = "flatten", category = "Tools", kind = "flatten", icon = "Fl" },
+    { name = "objects", category = "Tools", kind = "objects", icon = "Ob" },
+    { name = "build", category = "Tools", kind = "build", label = "building", icon = "Bd" },
+
+    # World
+    { name = "torch", category = "World", kind = "torch" },
+    { name = "ignite", category = "World", kind = "ignite", label = "fire" },
+    { name = "gust", category = "World", kind = "gust", gust = "blast" },
+]

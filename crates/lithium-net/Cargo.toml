@@ -1,0 +1,34 @@
+[package]
+name = "lithium-net"
+description = "Lithium multiplayer: protocol, transport, server and client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# The loopback test loads the example pack (content/example), which is not
+# part of this crate.
+exclude = [
+    "tests/loopback.rs",
+]
+
+[dependencies]
+lithium-core.workspace = true
+lithium-gen.workspace = true
+lithium-stream.workspace = true
+lithium-sim.workspace = true
+lithium-content.workspace = true
+lithium-entity.workspace = true
+glam.workspace = true
+log.workspace = true
+thiserror.workspace = true
+renet.workspace = true
+renet_netcode.workspace = true
+
+[dev-dependencies]
+env_logger.workspace = true
+lithium-core = { workspace = true, features = ["testutil"] }

@@ -1,0 +1,19 @@
+# Lithium build configuration.
+#
+# No `-C target-cpu=native` (or `target-feature=+fma`) here or in
+# RUSTFLAGS for builds whose worlds are shared: the generator and the
+# command path must produce the same voxels on every machine, and
+# CPU-specific code generation is allowed to pick different instructions
+# (fused multiply-add in SIMD paths, other vector widths in dependencies).
+# Rust never contracts `a * b + c` into an FMA on its own, and `clippy.toml`
+# in lithium-core and lithium-gen forbids `mul_add`, `powi` and platform
+# trigonometry there. The golden chunk hashes (lithium-gen tests/golden.rs)
+# catch a build that breaks this.
+#
+# The one exception: x86-64 builds assume SSE4.1 (every x86-64 CPU since
+# about 2008-2011). Without it `f32::floor` is a libm call and the generator
+# runs ~10 % slower. SSE4.1 adds rounding, blend and integer instructions
+# only: no FMA, no wider vectors, and bit-exact IEEE results (golden hashes,
+# reference frames and water lane tests unchanged). aarch64 is untouched.
+[target.'cfg(target_arch = "x86_64")']
+rustflags = ["-C", "target-feature=+sse4.1"]

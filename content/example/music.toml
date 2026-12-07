@@ -1,0 +1,32 @@
+# Lithium music (docs/systems/audio.md "Music"): how tracks follow one
+# another, how their level breathes, how caves, water and wind colour
+# them, and the tracks themselves ([[track]] rows with a name and a
+# file relative to this directory). No tracks, no music. This file is
+# the engine's default written out (a golden test keeps them equal):
+# LITHIUM_WRITE_EXAMPLE_PACK=1 cargo test -p lithium-content
+# the_example_pack rewrites it.
+
+first_delay_s = 8.0
+gap_s = [30.0, 90.0]
+fade_in_s = 6.0
+fade_out_s = 8.0
+swell = true
+peak_db = -6.0
+floor_db = -40.0
+swell_s = [30.0, 90.0]
+pan_reach = 0.6
+
+[environment]
+cave_cutoff_hz = 2400.0
+cave_send = [0.25, 1.6]
+echo_s = 0.42
+echo_feedback_db = -8.0
+echo_mix = 0.3
+water_cutoff_hz = 520.0
+water_gain_db = -5.0
+burble_hz = 0.8
+burble_db = 2.5
+wind_mps = [5.0, 14.0]
+patch_hz = 1.3
+patch_db = 12.0
+gust_db = 2.5

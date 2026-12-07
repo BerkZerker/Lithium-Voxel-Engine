@@ -1,0 +1,27 @@
+# Bit-exact world state.
+# Commands, edits and saves must give the same voxels on every platform,
+# so core may not call float functions whose last bit is left to the
+# platform or to LLVM: integer powers are written as multiplies, fused
+# multiply-add is never used, and trigonometry, where it is needed, comes
+# from the `libm` crate. Presentation-only code (palette sRGB conversion)
+# and state-synchronised object physics carry an `allow` with a reason.
+disallowed-methods = [
+    { path = "f32::sin", reason = "platform libm: not bit-exact" },
+    { path = "f32::cos", reason = "platform libm: not bit-exact" },
+    { path = "f32::tan", reason = "platform libm: not bit-exact" },
+    { path = "f32::sin_cos", reason = "platform libm: not bit-exact" },
+    { path = "f32::asin", reason = "platform libm: not bit-exact" },
+    { path = "f32::acos", reason = "platform libm: not bit-exact" },
+    { path = "f32::atan", reason = "platform libm: not bit-exact" },
+    { path = "f32::atan2", reason = "platform libm: not bit-exact" },
+    { path = "f32::exp", reason = "platform libm: not bit-exact" },
+    { path = "f32::ln", reason = "platform libm: not bit-exact" },
+    { path = "f32::powf", reason = "platform libm: not bit-exact" },
+    { path = "f32::powi", reason = "LLVM intrinsic without an exactness guarantee: multiply" },
+    { path = "f32::mul_add", reason = "fused rounding differs from a * b + c" },
+    { path = "f64::sin", reason = "platform libm: not bit-exact" },
+    { path = "f64::cos", reason = "platform libm: not bit-exact" },
+    { path = "f64::powi", reason = "LLVM intrinsic without an exactness guarantee: multiply" },
+    { path = "f64::powf", reason = "platform libm: not bit-exact" },
+    { path = "f64::mul_add", reason = "fused rounding differs from a * b + c" },
+]

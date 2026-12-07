@@ -1,0 +1,203 @@
+# The held view: the hand tools and the torch drawn in first person
+# (docs/systems/view-model.md, view-model-math.md). Presentation only:
+# nothing here reaches the world, a save or the world hash.
+#
+# View space: metres from the eye, x right, y up, z forward. Rotations
+# are degrees: x pitch (+ tips the top away), y yaw (+ turns the front to
+# the right), z roll (+ tips the top to the left). A pose is the hand's
+# rest pose, plus the item's own, plus every playing animation's sample.
+#
+# Models are small voxel grids built from boxes (min..max exclusive, in
+# voxels; later boxes overwrite earlier ones; material "" carves). Grid
+# axes: x right, y up the handle, z forward. The hand tools are 2 voxels
+# thick in x with their heads along z, so a swing (a pitch) strikes with
+# the point, the edge or the blade's tip, not the flat. `pivot` is the
+# grip, where the hand holds the model and what it turns about; `light`
+# marks where a torch's light comes from (it glows only while the held
+# light is on). Materials are the palette's, by name.
+
+[view]
+# The held view's own vertical field of view (a wide world field of view
+# does not stretch the tools).
+fov_deg = 60.0
+# Edge of one model voxel in view space, metres (a model may set its own).
+voxel_m = 0.015625
+# Distance per walk cycle (two steps), metres, and the speed at which the
+# walk bob is at full weight, m/s.
+stride_m = 1.6
+walk_speed = 4.3
+
+[hands.right]
+offset = [0.30, -0.36, 0.62]
+rotation = [15.0, -25.0, 18.0]
+
+[hands.left]
+offset = [-0.30, -0.32, 0.58]
+rotation = [10.0, 20.0, -12.0]
+
+# Pickaxe: a plank handle with a dark grip, an iron head curving down to
+# two points, one forward and one back. 2 x 26 x 20 voxels.
+[[model]]
+name = "pickaxe"
+size = [2, 26, 20]
+pivot = [1.0, 5.0, 10.0]
+boxes = [
+    { min = [0, 0, 9], max = [2, 22, 11], material = "plank" },
+    { min = [0, 2, 9], max = [2, 8, 11], material = "wood" },
+    { min = [0, 19, 8], max = [2, 25, 12], material = "iron" },
+    { min = [0, 21, 3], max = [2, 24, 17], material = "iron" },
+    { min = [0, 19, 17], max = [2, 23, 19], material = "iron" },
+    { min = [0, 19, 1], max = [2, 23, 3], material = "iron" },
+    { min = [0, 17, 19], max = [2, 20, 20], material = "iron" },
+    { min = [0, 17, 0], max = [2, 20, 1], material = "iron" },
+]
+
+# Axe: a plank handle, an iron socket and a blade flaring forward, its
+# edge leading the chop. 2 x 24 x 12 voxels.
+[[model]]
+name = "axe"
+size = [2, 24, 12]
+pivot = [1.0, 5.0, 2.0]
+boxes = [
+    { min = [0, 0, 1], max = [2, 23, 3], material = "plank" },
+    { min = [0, 2, 1], max = [2, 8, 3], material = "wood" },
+    { min = [0, 17, 0], max = [2, 22, 4], material = "iron" },
+    { min = [0, 16, 4], max = [2, 23, 8], material = "iron" },
+    { min = [0, 14, 8], max = [2, 24, 11], material = "iron" },
+    { min = [0, 15, 11], max = [2, 23, 12], material = "polished_stone" },
+]
+
+# Shovel: a long plank handle and a rounded iron blade, edge on to the
+# view. 2 x 30 x 8 voxels.
+[[model]]
+name = "shovel"
+size = [2, 30, 8]
+pivot = [1.0, 5.0, 4.0]
+boxes = [
+    { min = [0, 0, 3], max = [2, 20, 5], material = "plank" },
+    { min = [0, 2, 3], max = [2, 8, 5], material = "wood" },
+    { min = [0, 18, 3], max = [2, 21, 5], material = "iron" },
+    { min = [0, 20, 1], max = [2, 29, 7], material = "iron" },
+    { min = [0, 29, 2], max = [2, 30, 6], material = "iron" },
+    { min = [0, 28, 6], max = [2, 29, 7], material = "" },
+    { min = [0, 28, 1], max = [2, 29, 2], material = "" },
+]
+
+# Torch: the placed torch's stick and head (tools.toml [torch]), held.
+# 4 x 16 x 4 voxels; the head's core shows in the middle of each face.
+[[model]]
+name = "torch"
+size = [4, 16, 4]
+pivot = [2.0, 4.0, 2.0]
+light = [2.0, 13.0, 2.0]
+boxes = [
+    { min = [1, 0, 1], max = [3, 12, 3], material = "torch_wood" },
+    { min = [0, 11, 0], max = [4, 15, 4], material = "torch_flame" },
+    { min = [1, 12, 0], max = [3, 14, 4], material = "torch_flame_core" },
+    { min = [0, 12, 1], max = [4, 14, 3], material = "torch_flame_core" },
+    { min = [1, 14, 1], max = [3, 16, 3], material = "torch_flame_core" },
+]
+
+# Animations: keys at normalised time t (0 to 1) with an offset and a
+# rotation added to the pose; a Catmull-Rom curve passes through them.
+# Once-played actions start at rest and end at rest.
+
+# The pickaxe's swing: wind up (the top comes back and up), strike
+# forward and down, recover.
+[[animation]]
+name = "swing"
+seconds = 0.32
+keys = [
+    { t = 0.0 },
+    { t = 0.25, offset = [0.0, 0.04, -0.02], rotation = [-30.0, 0.0, 5.0] },
+    { t = 0.55, offset = [-0.04, -0.06, 0.08], rotation = [55.0, 5.0, -5.0] },
+    { t = 0.75, offset = [-0.02, -0.04, 0.05], rotation = [40.0, 0.0, 0.0] },
+    { t = 1.0 },
+]
+
+# The axe's chop: like the swing, the strike falling across to the left.
+[[animation]]
+name = "chop"
+seconds = 0.34
+keys = [
+    { t = 0.0 },
+    { t = 0.25, offset = [0.02, 0.05, -0.02], rotation = [-30.0, 0.0, -10.0] },
+    { t = 0.55, offset = [-0.06, -0.06, 0.08], rotation = [50.0, 5.0, 25.0] },
+    { t = 0.75, offset = [-0.03, -0.04, 0.05], rotation = [35.0, 0.0, 15.0] },
+    { t = 1.0 },
+]
+
+# The shovel's dig: a thrust forward and down, then a scoop up.
+[[animation]]
+name = "dig"
+seconds = 0.40
+keys = [
+    { t = 0.0 },
+    { t = 0.3, offset = [-0.02, -0.03, 0.12], rotation = [35.0, 0.0, 0.0] },
+    { t = 0.6, offset = [-0.01, 0.02, 0.08], rotation = [-15.0, 0.0, 0.0] },
+    { t = 1.0 },
+]
+
+# Coming into the hand: up from below the view.
+[[animation]]
+name = "equip"
+seconds = 0.25
+keys = [
+    { t = 0.0, offset = [0.0, -0.35, 0.0], rotation = [-30.0, 0.0, 0.0] },
+    { t = 0.6, offset = [0.0, 0.01, 0.0] },
+    { t = 1.0 },
+]
+
+# Standing: a slow breath.
+[[animation]]
+name = "idle"
+seconds = 3.2
+looping = true
+keys = [
+    { t = 0.0 },
+    { t = 0.5, offset = [0.0, 0.006, 0.0], rotation = [1.0, 0.0, 0.5] },
+    { t = 1.0 },
+]
+
+# Walking: one cycle is two steps (view.stride_m): a dip at each step and
+# a sway from side to side.
+[[animation]]
+name = "walk"
+seconds = 1.0
+looping = true
+keys = [
+    { t = 0.0 },
+    { t = 0.25, offset = [0.012, -0.010, 0.0], rotation = [0.0, 0.0, -1.5] },
+    { t = 0.5 },
+    { t = 0.75, offset = [-0.012, -0.010, 0.0], rotation = [0.0, 0.0, 1.5] },
+    { t = 1.0 },
+]
+
+# Which item shows which model. Items without a row show nothing.
+[[item]]
+name = "pickaxe"
+model = "pickaxe"
+
+[[item]]
+name = "axe"
+model = "axe"
+swing = "chop"
+
+[[item]]
+name = "shovel"
+model = "shovel"
+swing = "dig"
+
+# The torch item shows the torch, unlit, in the left hand.
+[[item]]
+name = "torch"
+model = "torch"
+hand = "left"
+swing = ""
+
+# The held light (Q with the torch item) shows the torch lit in the left
+# hand whatever item is selected.
+[torch]
+model = "torch"
+hand = "left"
+swing = ""

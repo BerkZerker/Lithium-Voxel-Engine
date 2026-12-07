@@ -1,0 +1,16 @@
+# The test tools (`lithium_core::testutil::tools`): the pickaxe and
+# shovel the destruction tests and their recorded hashes were built on,
+# as the example pack's tools.toml has them. A fixture, not a default:
+# the engine reads tools only from a pack.
+
+[[tool]]
+name = "pickaxe"
+force = 0.6
+bias = 2.0
+strength = { wood = 0.35 }
+
+[[tool]]
+name = "shovel"
+force = 1.2
+bias = 1.0
+strength = { wood = 0.25, stone = 0.25, soil = 1.0, foliage = 0.25, crystal = 0.25, liquid = 0.25 }

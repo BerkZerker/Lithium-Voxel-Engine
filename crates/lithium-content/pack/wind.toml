@@ -1,0 +1,60 @@
+# The default pack's wind (docs/systems/wind.md): a new world starts from
+# these, blowing along the generated grass comb (no `direction_deg`).
+# Speeds in m/s, sizes in metres. A world keeps its wind in its saves,
+# so a change here shows in new worlds.
+
+speed = 3.0
+gust = 3.0
+gust_scale_m = 20.0
+gust_speed = 3.0
+turbulence = 0.8
+turbulence_scale_m = 2.0
+
+# The slow cycle: the wind's strength wanders over spells of about
+# `period_s` (gentler swells a third as long on top) by up to `strength`
+# of itself either way, and its direction by up to `veer_deg` over twice
+# the period. Set strength and veer_deg to 0 to hold the wind steady.
+[cycle]
+period_s = 40.0
+strength = 0.45
+veer_deg = 15.0
+# Storms: one in each spell of `storm_every_s` seconds, at a time the
+# world's seed picks, blowing `storm_strength` times as hard (3 m/s to
+# 13.5 m/s, the cycle's wander on top) for `storm_s` seconds, rising over
+# its first quarter and dying down over its last. The waves, the sway,
+# the glider and the wind's sound all follow it. storm_every_s = 0: no
+# storms.
+storm_every_s = 600.0
+storm_s = 120.0
+storm_strength = 4.5
+
+# The sea the wind raises on still water (water.md "Waves"): one sea,
+# drawn by the renderer and pushing what floats and swims, so it is a
+# world setting kept in saves like the wind. Its significant height is
+# height_per_ms * wind^height_power metres up to height_max_m (0.14 m on
+# a calm 3 m/s, 0.65 at 6, 1.6 at 9, and a storm's 13.5 m/s raises
+# 3.75 m, its biggest swells over 5 m crest to trough; a sea grows with
+# about the square of the wind; the wind is `speed` under its storms,
+# without the slow cycle's lulls). Its peak wavelength is that height /
+# steepness, its waves spread around the wind by cos^2s(spread). swell of
+# it (a share of the variance) is a swell under the wind sea: longer
+# waves (its own swell_steepness) in long parallel crests (swell_spread)
+# that roll across the sea as hills of water. choppiness sharpens the
+# crests. Shoaling: a crest stands at most shoal_ratio per metre of water
+# under it, and water shallower than shoal_depth_m shrinks the waves in
+# proportion. push is the share of the waves' own motion that carries
+# what floats and swims (1: full physical wave force). The SetSea command
+# changes it at runtime.
+[sea]
+height_per_ms = 0.01325
+height_power = 2.17
+height_max_m = 3.75
+steepness = 0.06
+spread = 6.0
+swell = 0.8
+swell_steepness = 0.05
+swell_spread = 48.0
+choppiness = 1.3
+shoal_ratio = 0.45
+shoal_depth_m = 3.0
+push = 1.0

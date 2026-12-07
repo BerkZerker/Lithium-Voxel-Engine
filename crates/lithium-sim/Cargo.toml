@@ -1,0 +1,62 @@
+[package]
+name = "lithium-sim"
+description = "Lithium tick simulation: sparse deterministic world rules (fire, grass, saplings, snow, damage healing) on a dedicated thread pool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# These integration tests read the example pack (content/example), which
+# is not part of this crate; tests/data stays for the unit tests.
+exclude = [
+    "tests/bench.rs",
+    "tests/common",
+    "tests/data_rules.rs",
+    "tests/deltas.rs",
+    "tests/destroy_bench.rs",
+    "tests/determinism.rs",
+    "tests/fire.rs",
+    "tests/fire_load.rs",
+    "tests/fixed_point.rs",
+    "tests/fixtures.rs",
+    "tests/foliage.rs",
+    "tests/grass.rs",
+    "tests/heat.rs",
+    "tests/lava.rs",
+    "tests/particles.rs",
+    "tests/reactions.rs",
+    "tests/save_sim.rs",
+    "tests/scene_harness",
+    "tests/water.rs",
+    "tests/water_bodies.rs",
+    "tests/water_far.rs",
+    "tests/water_lakes.rs",
+    "tests/water_objects.rs",
+    "tests/water_park.rs",
+    "tests/water_place.rs",
+    "tests/water_scenes.rs",
+    "tests/window_fire_bench.rs",
+]
+
+[dependencies]
+lithium-core.workspace = true
+lithium-gen.workspace = true
+glam.workspace = true
+rayon.workspace = true
+log.workspace = true
+thiserror.workspace = true
+# rules.toml configuration.
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+lithium-gen = { workspace = true, features = ["testutil"] }
+lithium-core = { workspace = true, features = ["testutil"] }
+# Characters in the replay-from-save test.
+lithium-entity.workspace = true
+# Streamer filling residency during play.
+lithium-stream.workspace = true

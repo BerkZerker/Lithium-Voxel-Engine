@@ -1,0 +1,72 @@
+# The example pack's placement patterns (docs/systems/building.md).
+# Each is an engine family with its parameters; materials by name in
+# slot order (masonry and stone: piece, mortar; plank: plank; pane: tile,
+# then joint when joint > 0). Sizes in voxels (16 per metre).
+
+# Masonry: 8x4x4 bricks, 1-voxel mortar. Extent: [units, courses].
+[[pattern]]
+name = "brick_running"
+family = "masonry"
+bond = "running"
+brick = [8, 4, 4]
+mortar = 1
+materials = ["brick", "mortar"]
+
+[[pattern]]
+name = "brick_stack"
+family = "masonry"
+bond = "stack"
+brick = [8, 4, 4]
+mortar = 1
+materials = ["brick", "mortar"]
+
+[[pattern]]
+name = "brick_flemish"
+family = "masonry"
+bond = "flemish"
+brick = [8, 4, 4]
+mortar = 1
+materials = ["brick", "mortar"]
+
+# Stone: Voronoi cells. Extent: [length, height, depth].
+[[pattern]]
+name = "stone_mortared"
+family = "stone"
+cell = 6
+mortar = 1
+materials = ["stone", "mortar"]
+
+[[pattern]]
+name = "stone_dry"
+family = "stone"
+cell = 6
+mortar = 0
+materials = ["stone", "mortar"]
+
+# Planks: grain along the length. Extent: [length, boards].
+[[pattern]]
+name = "plank_floor"
+family = "plank"
+width = 4
+thickness = 1
+gap = 0
+layout = "floor"
+materials = ["plank"]
+
+[[pattern]]
+name = "plank_wall"
+family = "plank"
+width = 3
+thickness = 1
+gap = 0
+layout = "wall"
+materials = ["plank"]
+
+# Panes: one piece per tile. Extent: [width, height].
+[[pattern]]
+name = "glass_pane"
+family = "pane"
+tile = [4, 4]
+thickness = 1
+joint = 0
+materials = ["glass"]

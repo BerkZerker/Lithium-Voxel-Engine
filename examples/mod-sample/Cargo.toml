@@ -1,0 +1,21 @@
+[package]
+name = "mod-sample"
+description = "Example mod: clay (a material with physics, a tick rule, a tool, a generator stage and a custom command) on Lithium"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+lithium-core.workspace = true
+lithium-gen.workspace = true
+lithium-sim.workspace = true
+lithium-stream.workspace = true
+lithium-render.workspace = true
+lithium-content.workspace = true
+glam.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true

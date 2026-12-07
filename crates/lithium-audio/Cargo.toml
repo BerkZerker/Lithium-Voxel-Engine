@@ -1,0 +1,56 @@
+[package]
+name = "lithium-audio"
+description = "Lithium sound engine: a voxel-driven ambience, ray-traced reverb and occlusion, events; presentation only"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# These integration tests play the example pack's sounds.toml
+# (content/example), which is not part of this crate.
+exclude = [
+    "tests/acoustics.rs",
+    "tests/aggregation.rs",
+    "tests/common",
+    "tests/device.rs",
+    "tests/events.rs",
+    "tests/extension.rs",
+    "tests/far.rs",
+    "tests/music.rs",
+    "tests/no_alloc.rs",
+    "tests/presentation.rs",
+    "tests/report.rs",
+    "tests/samples.rs",
+]
+
+[features]
+default = []
+# Open an audio device through cpal (ALSA on Linux, CoreAudio on macOS).
+playback = ["kira/cpal", "dep:cpal"]
+
+[dependencies]
+lithium-core.workspace = true
+lithium-sim.workspace = true
+glam.workspace = true
+log.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+toml.workspace = true
+rayon.workspace = true
+kira.workspace = true
+fundsp.workspace = true
+hound.workspace = true
+mint.workspace = true
+cpal = { workspace = true, optional = true }
+
+[dev-dependencies]
+lithium-gen = { workspace = true, features = ["testutil"] }
+lithium-core = { workspace = true, features = ["testutil"] }
+glam.workspace = true
+kira = { workspace = true, features = ["assert_no_alloc"] }
+# The audio thread must not allocate: the test installs its allocator.
+assert_no_alloc = "=1.1.2"

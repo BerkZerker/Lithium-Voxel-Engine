@@ -1,0 +1,28 @@
+# The player (docs/systems/characters.md §2): the walking box in metres
+# (width across x and z, height) and the controller that moves it from
+# its recorded input (the built-in `walker`, or a name a game registers
+# in a ControllerRegistry). The walker's numbers below are today's
+# walking, swimming and flying feel.
+controller = "walker"
+width_m = 0.6
+height_m = 1.8
+
+[walker]
+speed_mps = 4.5
+sprint_factor = 2.0
+jump_mps = 6.5
+gravity_mps2 = 20.0
+max_fall_mps = 50.0
+step_m = 0.5
+eye_m = 1.62
+push_n = 2000.0
+mass_kg = 75.0
+fly_mps = 6.0
+fly_sprint_factor = 6.0
+swim_mps = 2.5
+swim_up_mps = 2.5
+sink_mps = 0.4
+swim_tau_s = 0.25
+# The share of the water's own velocity (a river's flow, the sea's waves)
+# that carries a swimmer: 0 none, 1 all of it.
+water_carry = 1.0

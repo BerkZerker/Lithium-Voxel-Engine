@@ -1,0 +1,43 @@
+[package]
+name = "lithium-core"
+description = "Lithium world data model: bricks, chunks, clipmap levels, editing, LOD and CPU raycast"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# The castle_load example reads the example pack (content/example), which
+# is not part of this crate.
+exclude = [
+    "examples/castle_load",
+]
+
+[features]
+# The test palette and helpers in `lithium_core::testutil`, for the
+# workspace's tests (enabled as a dev-dependency feature).
+testutil = []
+# Bench only (the `brick_wall` physics example): raises
+# `object::MAX_OBJECTS` so it can step thousands of objects. Never enabled
+# by a workspace crate.
+bench-objects = []
+
+[dependencies]
+glam.workspace = true
+bytemuck.workspace = true
+thiserror.workspace = true
+log.workspace = true
+libm.workspace = true
+serde.workspace = true
+toml.workspace = true
+rayon.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+libc.workspace = true
+
+[[example]]
+name = "brick_wall"
+required-features = ["bench-objects"]

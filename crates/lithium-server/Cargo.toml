@@ -1,0 +1,25 @@
+[package]
+name = "lithium-server"
+description = "Lithium dedicated server: a headless world that clients join"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "lithium-server"
+path = "src/main.rs"
+
+[dependencies]
+lithium-net.workspace = true
+lithium-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+log.workspace = true
+env_logger.workspace = true
+ctrlc.workspace = true

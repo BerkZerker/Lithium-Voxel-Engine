@@ -1,0 +1,93 @@
+# Lithium tools: force tool presets ([[tool]]), how their wear fades
+# ([wear]), gusts ([[gust]]) and the torch ([torch]). See
+# docs/systems/destruction.md "Tools" and "Hits to break",
+# docs/systems/wind.md and docs/systems/lighting.md "Torches".
+#
+# Hits tools: a tool with `power` wears every voxel its swing covers by
+# `power` points (times its strength on the voxel's tool class); a voxel
+# breaks once its wear reaches its material's `toughness`
+# (materials.toml). `force` is the swing's area: about the same in every
+# material for full strength, while hardness shows as hits. A tier is
+# another [[tool]] with the same force and another power: power 12 is 4
+# hits on stone (toughness 48), 16 would be 3, 24 two.
+#
+# strength: per tool class (wood, stone, soil, foliage, crystal, liquid;
+# a material's tool_class in materials.toml, by default its debris
+# class's), 1 where not listed. A hits tool's wear per hit and its reach
+# into the class are both scaled by it: the wrong tool takes more hits
+# and bites a smaller area. (A force tool, one without power, divides a
+# material's drain by it.)
+#
+# broken: what the voxels a tool breaks become. "particles" (the default)
+# removes them and knocks out chips and dust (particles.toml [chips]);
+# "chunks" turns part of them into rigid rubble objects (a blast's).
+# Material a hit only cuts loose still falls either way.
+#
+# swing_s: holding the button hits again every swing_s seconds, on
+# whatever the crosshair picks then; absent, one hit a press. Keep below
+# [wear] heal_s, or a held chain's wear would fade between hits. 0.6 s:
+# about 2 s for stone's 4 hits.
+
+# The pickaxe: stone and crystal (4 hits on stone), half on the rest.
+[[tool]]
+name = "pickaxe"
+force = 0.35
+bias = 2.0
+power = 12
+swing_s = 0.6
+strength = { wood = 0.5, soil = 0.5, foliage = 0.5, liquid = 0.5 }
+broken = "particles"
+
+# The shovel: soil (2 hits on dirt and grass, 1 on sand, gravel and
+# snow), half on the rest.
+[[tool]]
+name = "shovel"
+force = 0.5
+bias = 1.0
+power = 12
+swing_s = 0.6
+strength = { wood = 0.5, stone = 0.5, soil = 1.0, foliage = 0.5, crystal = 0.5, liquid = 0.5 }
+broken = "particles"
+
+# The axe: wood (trunks, bark, planks; 3 hits) and foliage, half on the
+# rest.
+[[tool]]
+name = "axe"
+force = 0.35
+bias = 1.5
+power = 12
+swing_s = 0.6
+strength = { wood = 1.0, stone = 0.5, soil = 0.5, foliage = 1.0, crystal = 0.5, liquid = 0.5 }
+
+# Wear: seconds a worn voxel keeps a wear stage without a hit before it
+# fades one, for every tool.
+[wear]
+heal_s = 2.0
+
+[[gust]]
+name = "blast"
+kind = "blast"
+radius_m = 6.0
+speed = 12.0
+attack = 30
+hold = 60
+release = 120
+
+# The torch: H places one at the crosshair (box edits, one undo step), L
+# toggles the held light (presentation only). Sizes in level 0 voxels
+# (1/16 m). The held light sits at the flame of the torch the held view
+# draws in the left hand (viewmodels.toml).
+[torch]
+stick = "torch_wood"
+flame = "torch_flame"
+flame_core = "torch_flame_core"
+stick_width = 2
+stick_height = 10
+flame_size = 3
+wall_lean = 3
+held_size_m = 0.25
+held_range_m = 16.0
+held_offset_m = [-0.27, -0.18, 0.6]
+flicker = 0.4
+flicker_speed = 0.8
+flame_glow = 1.5

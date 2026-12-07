@@ -1,0 +1,96 @@
+# Heat and material reactions (docs/systems/heat.md, heat-math.md).
+# A sparse per-brick temperature field near heat sources, and the
+# reaction rows one rule evaluates on awake bricks.
+
+# The heat field: a hot brick steps every `every_ticks` (20 ticks a
+# second) towards its six face neighbours (`conduct_per_mille` each), the
+# ambient (`loss_per_mille`, `ambient_c`) and its hottest source
+# (`drive_per_mille` at full weight).
+# 6 * conduct + loss + drive must stay at or below 1000 (stability).
+# A neighbour a step would warm by `spawn_c` enters; a brick without a
+# source within `sleep_c` of ambient leaves.
+[heat]
+every_ticks = 5
+conduct_per_mille = 100
+loss_per_mille = 60
+drive_per_mille = 200
+spawn_c = 1.0
+sleep_c = 0.5
+ambient_c = 15.0
+bricks_per_tick = 2048
+max_bricks = 65536
+
+# Sources: counted only where a write landed (a placed torch, a fire's
+# embers, lava a write disturbed); `full_voxels` of the material make a
+# brick's drive full. A brick holding a source radiates over a sphere of
+# its hottest source's `reach_voxels` (16 voxels a metre, at most 24)
+# around its source voxels: the heat reaction rows feel, falling
+# smoothly to the ambient at the sphere's edge (heat-math §4).
+[[heat.source]]
+material = "lava"
+temperature_c = 1100.0
+full_voxels = 64
+reach_voxels = 12
+
+[[heat.source]]
+material = "ember"
+temperature_c = 700.0
+full_voxels = 16
+reach_voxels = 8
+
+[[heat.source]]
+material = "ember_dying"
+temperature_c = 400.0
+full_voxels = 16
+reach_voxels = 5
+
+[[heat.source]]
+material = "torch_flame"
+temperature_c = 600.0
+full_voxels = 8
+reach_voxels = 6
+
+[[heat.source]]
+material = "torch_flame_core"
+temperature_c = 900.0
+full_voxels = 8
+reach_voxels = 8
+
+# The reaction rule (`reactions`, id 50) evaluates the rows on awake
+# bricks every `every_ticks`. A row without `near_heat` acts only on
+# voxels a write disturbed; a `near_heat` row only inside a source's
+# sphere: a world nobody touched never reacts.
+# Temperatures are the voxel's: its sources' falloff over `ambient_c`.
+[reactions]
+every_ticks = 4
+
+# Generated snow and ice melt near heat sources. Snow inside a torch's,
+# a fire's or lava's sphere melts in about 2 s per voxel.
+[[reaction]]
+name = "snow_melts_near_heat"
+a = "snow"
+a_becomes = "air"
+above_c = 0.0
+near_heat = true
+chance_per_tick = 1638
+
+# Ice inside a sphere turns to water, which flows (the water takes it in
+# and books it, Ledger::reactions), about 4 s a voxel.
+[[reaction]]
+name = "ice_melts_near_heat"
+a = "ice"
+a_becomes = "water"
+above_c = 0.0
+near_heat = true
+chance_per_tick = 819
+
+# Water does not freeze voxel by voxel when disturbed.
+
+# Still lava water touches becomes obsidian at once; the water stays and
+# steam rises (docs/systems/fluids.md).
+[[reaction]]
+name = "lava_quenched"
+a = "lava"
+b = "water"
+a_becomes = "obsidian"
+emit = "steam"

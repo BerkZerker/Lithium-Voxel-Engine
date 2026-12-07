@@ -1,0 +1,306 @@
+# Lithium tick rules (docs/systems/simulation.md): the built-in rules
+# this pack runs, by name, and data rules ([[rule]], kind = "transform").
+builtins = [
+    "fire_ignite",
+    "fire_burn",
+    "ember_place",
+    "grass_spread",
+    "grass_death",
+    "blade_sprout",
+    "blade_regrow",
+    "lava_flow",
+    "lava_cool",
+]
+
+# The water simulation's world settings (docs/systems/water.md):
+# whether it runs, how blasts and objects strike the water and its
+# frame budget; the same for every participant.
+[water]
+enabled = true
+blast_reach_cm = 100
+blast_speed_cm_s = 250
+object_wake_mm_s = 500
+
+# The water core's column settings for the liquid (water.md "Settings"):
+# any of its setting names, each optional, e.g.
+#   [water.fluid]
+#   steps_per_second = 30
+#   cfl_per_mille = 700
+#   rest_reach = 5      # voxels it looks for lower ground per voxel of depth
+# --water-set fluid.NAME=VALUE overrides a key for one run.
+
+# How fast grass comes back (docs/systems/simulation.md §9): a draw on
+# disturbed dirt or ash next to grass converts it with 1/spread_one_in;
+# blades sprout sprout_min_ticks plus up to sprout_span_ticks later
+# and a cut blade grows back regrow_min_ticks plus up to
+# regrow_span_ticks later (20 ticks per second); ash waits while a
+# fire burns nearby.
+[growth]
+spread_one_in = 20
+spread_reach = 2
+sprout_min_ticks = 600
+sprout_span_ticks = 1200
+regrow_min_ticks = 2400
+regrow_span_ticks = 3600
+death_delay_ticks = 100
+ash_waits_for_fire = true
+
+# The fire (docs/systems/simulation.md §9): fuel voxels near embers
+# one ignition run evaluates per brick every 2 ticks (0: all), a
+# random share whose odds scale up to keep the spread's pace.
+[fire]
+budget = 32
+
+# Lava (docs/systems/fluids.md): ticks per flow step, how thick a
+# sheet stands on flat ground and how far lava slides to level its
+# surface (voxels), how long written lava stands before it cools
+# (ticks; its inside twice as long; 0: never), its ignition chance
+# per step as per mille of a fuel's ignite_ppm, and the lava voxels
+# one step evaluates per brick (0: all).
+[lava]
+flow_every_ticks = 1
+rest_depth = 2
+level_reach = 4
+cool_ticks = 1200
+ignite_per_mille = 1000
+budget = 128
+
+# The materials the built-in rules work with, by role
+# (docs/systems/simulation.md §13): what fire spreads as and leaves,
+# the ground grass lives on.
+[roles]
+ember = "ember"
+ember_dying = "ember_dying"
+ash = "ash"
+charcoal = "charcoal"
+grass = "grass"
+dirt = "dirt"
+lava = "lava"
+basalt = "basalt"
+
+# The fire's fuel (simulation-math §16): per material its ignition
+# chance per evaluation in parts per million, its burn time in ticks
+# and what it leaves (empty: air). The chances give a ~0.5 m/s front in
+# dry grass (simulation-math §7.3); larger ones would saturate at ~2 m/s
+# in every direction once a voxel's whole neighbourhood is burning.
+[[fuel]]
+material = "dry_grass"
+ignite_ppm = 15000
+burn_ticks = 20
+product = ""
+
+[[fuel]]
+material = "grass_blade"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "grass_blade_light"
+ignite_ppm = 9000
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_red"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_yellow"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "leaves"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "dark_leaves"
+ignite_ppm = 10000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "grass"
+ignite_ppm = 3000
+burn_ticks = 40
+product = "ash"
+
+[[fuel]]
+material = "grass_torn"
+ignite_ppm = 3000
+burn_ticks = 40
+product = "ash"
+
+[[fuel]]
+material = "bark"
+ignite_ppm = 6000
+burn_ticks = 200
+product = "charcoal"
+
+[[fuel]]
+material = "bark_stripped"
+ignite_ppm = 6000
+burn_ticks = 200
+product = "charcoal"
+
+[[fuel]]
+material = "wood"
+ignite_ppm = 3000
+burn_ticks = 400
+product = "charcoal"
+
+[[fuel]]
+material = "wood_dented"
+ignite_ppm = 3000
+burn_ticks = 400
+product = "charcoal"
+
+[[fuel]]
+material = "wood_split"
+ignite_ppm = 3000
+burn_ticks = 400
+product = "charcoal"
+
+[[fuel]]
+material = "plank"
+ignite_ppm = 3000
+burn_ticks = 400
+product = "charcoal"
+
+[[fuel]]
+material = "plank_split"
+ignite_ppm = 3000
+burn_ticks = 400
+product = "charcoal"
+
+[[fuel]]
+material = "mushroom"
+ignite_ppm = 600
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "mushroom_stem"
+ignite_ppm = 600
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "sapling"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "sapling_1"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "sapling_2"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "grass_blade_dark"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "clover"
+ignite_ppm = 6000
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_violet"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_pink"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_white"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "flower_blue"
+ignite_ppm = 7500
+burn_ticks = 30
+product = ""
+
+[[fuel]]
+material = "moss"
+ignite_ppm = 2000
+burn_ticks = 40
+product = "ash"
+
+[[fuel]]
+material = "turf_dry"
+ignite_ppm = 4000
+burn_ticks = 40
+product = "ash"
+
+[[fuel]]
+material = "leaves_red"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "leaves_orange"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "leaves_yellow"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "leaves_light"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "leaves_deep"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "leaves_magenta"
+ignite_ppm = 12000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "needles"
+ignite_ppm = 10000
+burn_ticks = 60
+product = ""
+
+[[fuel]]
+material = "bark_light"
+ignite_ppm = 6000
+burn_ticks = 200
+product = "charcoal"

@@ -1,0 +1,126 @@
+# The look of the image (docs/systems/lighting.md): the defaults of
+# the image pipeline. Command line flags and the overlay change a
+# session's copy.
+
+[camera]
+fov_deg = 90.0
+
+[exposure]
+key = 0.85
+reference_luminance = 0.065
+strength = 0.5
+range = [0.03, 8.0]
+
+[tone]
+contrast = 1.0
+saturation = 1.35
+warmth = 0.0
+shadow_tint = 1.0
+
+[ao]
+radius_voxels = 4.0
+rays = 1
+strength = 1.0
+history_frames = 16
+
+[bloom]
+threshold = 1.0
+knee = 0.5
+intensity = 0.1
+spread = 1.5
+
+[haze]
+aerosols = 1.0
+aerial_scale = 16.0
+# Volumetric sun shafts and torch-lit air: a ground fog layer reaching
+# fog_height (sun shafts and emitters' in-scattered light both scale
+# with it; caves sit below fog_height so torch-lit air there takes the
+# full density), with forward scattering so sun shafts glow brighter
+# towards the sun.
+fog_density = 0.005
+fog_height = 6.0
+fog_falloff = 16.0
+fog_anisotropy = 0.7
+fog_albedo = [0.9, 0.9, 0.9]
+ground_albedo = [0.12, 0.16, 0.08]
+sun_tint = 0.0
+horizon_blend = 0.85
+sky_view = 1.0
+
+[variation]
+value = 0.08
+hue = 0.1
+cluster_hue = 0.04
+cluster_voxels = 4
+
+[fire]
+height_voxels = 10
+flicker_hz = 6.0
+core = [14.0, 9.0, 3.0]
+mid = [10.0, 3.2, 0.5]
+tip = [3.5, 0.5, 0.08]
+sparks = 1
+spark_share = 0.1
+pixels_per_unit = 4.0
+
+[smoke]
+cell_m = 0.5
+density = 1.2
+emit = 2.0
+rise_m_s = 1.5
+lifetime_s = 8.0
+spread = 0.3
+wind = 1.0
+cutoff = 0.03
+albedo = 0.3
+far = true
+shadow = true
+smooth_light = false
+
+[fog]
+emitters = true
+emitter_slices = 1
+emitter_range = 16.0
+sky_occlusion = true
+
+[emitters]
+range = 16.0
+
+[water]
+caustics = 1.0
+caustic_size_m = 0.8
+caustic_speed = 0.35
+# How clear the water looks: its absorption and scattering divided by
+# this (1: materials.toml's own).
+clarity = 1.0
+# Level 0 voxels below the surface a view into still water is traced (a
+# depth: a shallow bed shows at any angle; 0: no limit): past them the
+# water keeps the colour it has there instead of darkening on, and
+# nothing deeper is traced (64 voxels: 4 m).
+depth_cutoff_voxels = 64.0
+
+[water.waves]
+# How still water's waves look (water.md "Waves"). The waves themselves
+# (their height, shape and shoaling) are the world's sea, wind.toml
+# [sea]: they push what floats and swims. whitecaps controls how white
+# steep and breaking crests are; white water gives back foam_light times
+# a lit face's light, so it reads white over the sky the sea mirrors;
+# surf whitens the water where the sea runs into shallows or against land
+# within a metre, more in a higher sea and as a crest comes in; spray is
+# how much spray a storm blows off the white water (water drops, from
+# 8 m/s); a trough is e^(-trough_shade x depth in metres) darker.
+whitecaps = 1.0
+foam_light = 3.0
+surf = 1.0
+spray = 1.0
+trough_shade = 1.1
+
+[specular]
+max_roughness = 0.5
+
+# Sunlight through trees' leaves: the share of the sun a leaf's back face
+# lets through, for every material flagged "foliage" and "tree" without a
+# transmission of its own in materials.toml (its own wins). Off by
+# default for frame-time budget; tunable live in the overlay.
+[foliage]
+tree_transmission = 0.0

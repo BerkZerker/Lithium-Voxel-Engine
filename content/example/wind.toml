@@ -1,0 +1,40 @@
+# The world's wind (docs/systems/wind.md): a new world starts from
+# these, blowing along the generated grass comb unless
+# `direction_deg` names a direction (degrees from +x towards +z).
+# Speeds in m/s, sizes in metres. [cycle] makes the strength and
+# direction wander slowly (strength 0 and veer_deg 0: off).
+# [sea] is the sea the wind raises on still water
+# (docs/systems/water.md "Waves"): a significant height of
+# height_per_ms * wind^height_power metres up to height_max_m,
+# the shape of its wind sea and swell, how crests lean
+# (choppiness) and meet the bed (shoal_*), and how hard the
+# waves push what floats and swims (push).
+
+speed = 3.0
+gust = 3.0
+gust_scale_m = 20.0
+gust_speed = 3.0
+turbulence = 0.8
+turbulence_scale_m = 2.0
+
+[cycle]
+period_s = 40.0
+strength = 0.0
+veer_deg = 0.0
+storm_every_s = 0.0
+storm_s = 120.0
+storm_strength = 1.0
+
+[sea]
+height_per_ms = 0.025
+height_power = 1.0
+height_max_m = 0.125
+steepness = 0.04
+spread = 6.0
+swell = 0.0
+swell_steepness = 0.05
+swell_spread = 32.0
+choppiness = 1.0
+shoal_ratio = 0.45
+shoal_depth_m = 3.0
+push = 1.0

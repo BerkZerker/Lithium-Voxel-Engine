@@ -1,0 +1,54 @@
+[package]
+name = "lithium-render"
+description = "Lithium renderer: wgpu context, GPU world mirror, compute passes, camera, screenshots"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = []
+# Watch `shaders/` and rebuild pipelines when a file changes.
+hot-reload = ["dep:notify"]
+# NVIDIA DLSS Super Resolution and Ray Reconstruction through NGX on the
+# Vulkan backend (`upscale::dlss`). Needs NVIDIA's DLSS SDK: set
+# `DLSS_SDK` to its checkout (docs/systems/upscaling.md "DLSS").
+dlss = ["dep:ash"]
+# Apple MetalFX's temporal scaler (`upscale::metalfx`, macOS only).
+metalfx = ["dep:objc2", "dep:objc2-metal", "dep:objc2-metal-fx"]
+
+[dependencies]
+lithium-core.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+thiserror.workspace = true
+log.workspace = true
+rayon.workspace = true
+wgpu.workspace = true
+image.workspace = true
+pollster.workspace = true
+notify = { workspace = true, optional = true }
+# Raw Vulkan for NGX (feature `dlss`); the version wgpu-hal 30 uses.
+ash = { version = "0.38", optional = true }
+
+# The machine's RAM for the world's memory checks (`memory`).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# MetalFX (feature `metalfx`): the objc2 versions wgpu-hal 30's Metal
+# backend uses.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", optional = true }
+objc2-metal = { version = "0.3.2", optional = true, default-features = false, features = ["std", "MTLDevice", "MTLTexture", "MTLPixelFormat", "MTLCommandBuffer", "MTLResource", "MTLAllocation"] }
+objc2-metal-fx = { version = "0.3", optional = true, default-features = false, features = ["std", "MTLFXTemporalScaler"] }
+
+[dev-dependencies]
+lithium-gen = { workspace = true, features = ["testutil"] }
+lithium-core = { workspace = true, features = ["testutil"] }
+env_logger.workspace = true
+naga = { version = "30.0.1", features = ["wgsl-in"] }

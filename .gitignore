@@ -1,0 +1,11 @@
+/target/
+/saves/
+.DS_Store
+
+# F12 screenshots (crates/lithium-app/src/gfx.rs)
+/screenshots/
+
+# Local A/B panel look exports, written to looks/ beside the pack
+content/looks/ab-look-*.toml
+crates/lithium-content/looks/ab-look-*.toml
+/config.toml

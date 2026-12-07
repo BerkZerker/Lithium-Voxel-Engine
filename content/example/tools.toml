@@ -1,0 +1,50 @@
+# The example pack's tools: the default ones plus a trowel (precise,
+# soil only) and an updraft gust.
+# Lithium tools: force tool presets ([[tool]]) and gusts ([[gust]]).
+# See docs/systems/destruction.md "Tools" and docs/systems/wind.md.
+# strength: per tool class (wood, stone, soil, foliage, crystal, liquid),
+# 1 where not listed.
+
+[[tool]]
+name = "pickaxe"
+force = 0.6
+bias = 2.0
+strength = { wood = 0.35 }
+
+[[tool]]
+name = "shovel"
+force = 1.2
+bias = 1.0
+strength = { wood = 0.25, stone = 0.25, soil = 1.0, foliage = 0.25, crystal = 0.25, liquid = 0.25 }
+
+# The axe: full strength on wood (trunks, bark, planks) and foliage, a
+# quarter on stone, soil and crystal (the pickaxe 0.35 on wood).
+[[tool]]
+name = "axe"
+force = 1.0
+bias = 1.5
+strength = { wood = 1.0, stone = 0.25, soil = 0.25, foliage = 1.0, crystal = 0.25, liquid = 0.25 }
+
+[[gust]]
+name = "blast"
+kind = "blast"
+radius_m = 6.0
+speed = 12.0
+attack = 30
+hold = 60
+release = 120
+
+[[tool]]
+name = "trowel"
+force = 0.3
+bias = 3.0
+strength = { wood = 0.1, stone = 0.1, soil = 1.0, foliage = 1.0, crystal = 0.1, liquid = 0.1 }
+
+[[gust]]
+name = "updraft"
+kind = "updraft"
+radius_m = 4.0
+speed = 9.0
+attack = 60
+hold = 240
+release = 120

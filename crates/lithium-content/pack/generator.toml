@@ -1,0 +1,4662 @@
+# Lithium generator stages (docs/systems/generation.md): one [[stage]]
+# per step, in order, each with its parameters. Built-in kinds: relief,
+# strata, biomes ([[stage.biome]] tables), caves, ores, grotto,
+# collapse, flora, props, trees, formations, islands, water (rivers in
+# [stage.rivers]) and scatter (`lithium gen-stages` lists every kind
+# with its parameters, units, defaults and ranges, and checks this
+# file); a game adds its own through
+# lithium_gen::GeneratorRegistry. The seed is a session setting.
+
+[[stage]]
+kind = "relief"
+continent_wavelength_m = 2400
+sea_floor_cm = -1800
+lowland_cm = 350
+upland_cm = 2600
+warp_wavelength_m = 520
+warp_cm = 7000
+mountain_region_wavelength_m = 1000
+mountain_region_permille = 450
+mountain_wavelength_m = 380
+mountain_cm = 18500
+mountain_octaves = 3
+valley_wavelength_m = 900
+valley_width_permille = 90
+valley_depth_cm = 1800
+valley_floor_cm = 150
+plateau_wavelength_m = 650
+plateau_cm = 1400
+terrace_wavelength_m = 450
+terrace_step_cm = 450
+spawn_radius_m = 0
+spawn_height_cm = 450
+origin_x_m = 6500
+origin_z_m = -3500
+spawn_search_m = 3000
+spawn_slope_permille = 500
+crag_wavelength_m = 520
+crag_permille = 450
+crag_step_cm = 3000
+canyon_wavelength_m = 1100
+canyon_region_wavelength_m = 1700
+canyon_region_permille = 220
+canyon_width_permille = 40
+canyon_depth_cm = 3500
+canyon_floor_cm = 300
+chasm_wavelength_m = 700
+chasm_region_wavelength_m = 1300
+chasm_region_permille = 200
+chasm_width_cm = 500
+chasm_depth_cm = 4000
+chasm_floor_cm = 300
+# Erosion: a slow field the biomes also read. Low
+# erosion lets ranges and hills stand taller, high erosion wears them to
+# plains (profiles: [erosion permille, factor permille]).
+erosion_wavelength_m = 1800
+erosion_mountains = [[-1000, 1250], [-400, 1150], [100, 950], [600, 650], [1000, 450]]
+erosion_hills = [[-1000, 1150], [0, 1000], [500, 800], [1000, 500]]
+# Sea cliffs: the step the land takes at the coast,
+# tall where the erosion is low ([erosion permille, height cm]).
+sea_cliffs = [[-1000, 2600], [-500, 2000], [-100, 900], [150, 0]]
+
+# Fjords: where a valley reaches a coast of low
+# erosion it becomes a U-shaped trough drowned by the sea, its floor
+# falling from 3 m over the sea at the head to `depth` under it at the
+# mouth ([erosion permille, depth cm]); `reach_permille` is how far
+# inland in the continent field's units, `width_permille` the half
+# width in the valley field's.
+[stage.fjords]
+depth = [[-1000, 3500], [-450, 2800], [-150, 0]]
+width_permille = 150
+reach_permille = 400
+head_cm = 300
+
+# The Scar: cataclysm craters, several within a play
+# area. Profile and flatten by q = distance / radius in per mille: a
+# glassed bowl with a low central peak (q < 0.24), the ejecta ring (crest
+# at 0.335), the ash blast field (to 0.75) and a fringe to 1.
+[stage.scars]
+cell_m = 2000
+chance_permille = 600
+radius_m = [250, 550]
+wobble_permille = 80
+profile = [[0, -36], [50, -50], [110, -60], [200, -56], [280, -30], [335, 26], [400, 16], [480, 5], [620, 0]]
+flatten = [[0, 1000], [340, 1000], [520, 750], [800, 350], [1000, 0]]
+rim_noise_wavelength_m = 40
+rim_noise_cm = 300
+clear_permille = [120, 400]
+dry_permille = 200
+
+# Terrain detail: the bumps and texture on top of the sweeping forms. A
+# warped fBm from 40 m down to under a metre (billowed hummocks on level
+# ground, ridged on steep and mountain ground), gullies down steep
+# slopes and outcrops; louder on slopes and mountains and where the
+# erosion is low, quiet on valley floors and at the shore. Each biome's
+# roughness_permille scales it.
+[stage.detail]
+wavelength_m = 40
+octaves = 7
+gain_permille = 620
+steep_gain_permille = 340
+warp_wavelength_m = 60
+warp_cm = 900
+flat_cm = 250
+steep_cm = 450
+mountain_cm = 300
+slope_permille = [120, 900]
+erosion = [[-1000, 1300], [0, 1000], [1000, 600]]
+valley_permille = 700
+shore_cm = 250
+gully_spacing_m = 10
+gully_cm = 160
+outcrop_cell_m = 9
+outcrop_permille = 300
+outcrop_cm = 150
+outcrop_radius_cm = 230
+outcrop_flat_permille = 150
+
+[[stage]]
+kind = "strata"
+bands = [
+    "stone",
+    "limestone",
+    "stone",
+    "sandstone",
+    "limestone",
+    "sandstone",
+]
+band_thickness_cm = 110
+band_warp_cm = 150
+cliff_slope_permille = 1300
+cliff_depth_cm = 80
+steep_slope_permille = 800
+beach_cm = 120
+karst = "limestone"
+karst_region_permille = 300
+rock = "stone"
+soil = "grass"
+subsoil = "dirt"
+beach = "sand"
+scree = "gravel"
+
+[[stage]]
+kind = "biomes"
+temperature_wavelength_m = 600
+moisture_wavelength_m = 500
+weirdness_wavelength_m = 450
+temperature_bias_permille = 350
+spread_permille = [
+    1700,
+    2000,
+    1800,
+]
+lapse_permille = 1100
+lapse_base_cm = 3000
+shore_wetness_permille = 400
+shore_height_cm = 250
+blend_permille = 120
+grass_scale_permille = 350
+spawn = ""
+spawn_radius_m = 0
+lava = "lava"
+scar_biome = "scar"
+scar_blend_permille = [120, 250]
+
+[stage.tepuis]
+# Table mountains in the jungle and the savanna, their tops the
+# cloudtop biome.
+cell_m = 420
+chance_permille = 300
+radius_m = [50, 110]
+height_m = [60, 130]
+hosts = ["jungle", "savanna"]
+biome = "cloudtop"
+blend_permille = [300, 700]
+outline_cm = 1800
+outline_wavelength_m = 90
+flute_cm = 120
+flute_wavelength_cm = 700
+wall = [[-600, 1000], [-150, 990], [120, 210], [600, 140], [1500, 70], [3000, 15], [4000, 0]]
+top_noise_cm = 150
+top_noise_wavelength_m = 45
+
+[stage.coast_columns]
+# Coastal basalt column fields: the basalt_coast biome
+# takes over on the ground from 3 m under to 9 m over the sea along a
+# fifth of the coast (stretches of a 900 m noise).
+biome = "basalt_coast"
+wavelength_m = 900
+share_permille = 200
+band_cm = [-300, 900]
+fade_cm = 500
+blend_permille = [300, 700]
+
+[stage.regions]
+cell_m = 700
+jitter_permille = 900
+blend_m = 150
+warp_cm = 15000
+warp_wavelength_m = 900
+shape_warp_wavelength_m = 260
+micro_cm = 50
+micro_wavelength_m = 6
+
+[[stage.regions.landform]]
+name = "plains"
+kind = "plains"
+amplitude_cm = 250
+amplitude_min_cm = 100
+octaves = 5
+gain_permille = 500
+warp_cm = 4000
+flatten_permille = 1000
+wavelength_m = 400
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "rolling"
+kind = "rolling"
+amplitude_cm = 3000
+amplitude_min_cm = 1200
+octaves = 6
+gain_permille = 500
+warp_cm = 4000
+flatten_permille = 0
+wavelength_m = 150
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "downs"
+kind = "downs"
+amplitude_cm = 4500
+amplitude_min_cm = 2000
+octaves = 5
+gain_permille = 500
+warp_cm = 5000
+flatten_permille = 0
+wavelength_m = 450
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "knolls"
+kind = "knolls"
+amplitude_cm = 1400
+amplitude_min_cm = 600
+octaves = 4
+gain_permille = 500
+warp_cm = 1500
+flatten_permille = 0
+wavelength_m = 110
+share_permille = 500
+size = 50
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "mesas"
+kind = "mesas"
+amplitude_cm = 1400
+amplitude_min_cm = 1400
+octaves = 3
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 160
+share_permille = 420
+size = 2
+pools_permille = 0
+reach_cm = 600
+
+[[stage.regions.landform]]
+name = "foothills"
+kind = "foothills"
+amplitude_cm = 8000
+amplitude_min_cm = 2000
+octaves = 6
+gain_permille = 500
+warp_cm = 4000
+flatten_permille = 0
+wavelength_m = 180
+share_permille = 0
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[[stage.biome]]
+name = "meadow"
+temperature_permille = 200
+moisture_permille = -50
+weirdness_permille = 0
+ground = "grass"
+soil = "dirt"
+trees_permille = 115
+shrubs_permille = 70
+mushrooms_permille = 0
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 900
+
+[stage.biome.grass]
+density_permille = 950
+height_min = 4
+height_max = 20
+materials = [
+    "grass_blade_dark",
+    "grass_blade",
+    "grass_blade_light",
+]
+dry_permille = 20
+dry = "dry_grass"
+flowers_permille = 45
+flowers = [
+    "flower_red",
+    "flower_yellow",
+    "flower_violet",
+    "flower_pink",
+    "flower_white",
+    "flower_blue",
+]
+understorey_permille = 500
+understorey = "clover"
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+knolls = 25
+plains = 35
+rolling = 40
+
+[[stage.biome]]
+name = "forest"
+temperature_permille = 100
+moisture_permille = 450
+weirdness_permille = 0
+ground = "moss"
+soil = "dirt"
+trees_permille = 650
+shrubs_permille = 250
+mushrooms_permille = 1000
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 1000
+
+[stage.biome.grass]
+density_permille = 450
+height_min = 4
+height_max = 8
+materials = [
+    "grass_blade_dark",
+    "grass_blade_dark",
+    "grass_blade",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 8
+flowers = [
+    "flower_white",
+    "flower_violet",
+]
+understorey_permille = 400
+understorey = "clover"
+bare_floor_permille = 850
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.stand]
+closed_permille = 700
+trees_permille = 950
+bare_floor_permille = 950
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+downs = 25
+foothills = 25
+rolling = 50
+
+[[stage.biome]]
+name = "steppe"
+temperature_permille = 300
+moisture_permille = -550
+weirdness_permille = 0
+ground = "turf_dry"
+soil = "dirt"
+trees_permille = 32
+shrubs_permille = 60
+mushrooms_permille = 0
+bands = []
+patch_ground = "dirt"
+patch_permille = 350
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 700
+
+[stage.biome.grass]
+density_permille = 700
+height_min = 3
+height_max = 14
+materials = [
+    "grass_blade",
+    "grass_blade_light",
+    "dry_grass",
+]
+dry_permille = 450
+dry = "dry_grass"
+flowers_permille = 15
+flowers = [
+    "flower_yellow",
+    "flower_white",
+]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+downs = 40
+knolls = 20
+plains = 40
+
+[[stage.biome]]
+name = "tundra"
+temperature_permille = -1000
+moisture_permille = 0
+weirdness_permille = 0
+ground = "snow"
+soil = "gravel"
+trees_permille = 90
+shrubs_permille = 10
+mushrooms_permille = 0
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = "gravel"
+roughness_permille = 900
+lake_ice = "ice"
+lake_ice_cm = 40
+
+[stage.biome.grass]
+density_permille = 150
+height_min = 3
+height_max = 6
+materials = [
+    "grass_blade_dark",
+    "dry_grass",
+]
+dry_permille = 300
+dry = "dry_grass"
+flowers_permille = 3
+flowers = ["flower_white"]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+foothills = 30
+knolls = 40
+rolling = 30
+
+[[stage.biome]]
+name = "swamp"
+temperature_permille = 450
+moisture_permille = 850
+weirdness_permille = 0
+ground = "mud"
+soil = "mud"
+trees_permille = 220
+shrubs_permille = 120
+mushrooms_permille = 600
+bands = []
+patch_ground = "mud"
+patch_permille = 500
+patch_fringe_permille = 300
+slope_ground = "mud"
+roughness_permille = 400
+
+erosion_permille = [0, 1000]
+[stage.biome.grass]
+density_permille = 600
+height_min = 5
+height_max = 8
+materials = [
+    "grass_blade_dark",
+    "grass_blade",
+    "grass_blade",
+]
+dry_permille = 60
+dry = "dry_grass"
+flowers_permille = 6
+flowers = [
+    "flower_yellow",
+    "flower_blue",
+]
+understorey_permille = 300
+understorey = "moss"
+bare_floor_permille = 300
+reeds_permille = 120
+reed_shore_cm = 200
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.stand]
+closed_permille = 400
+trees_permille = 700
+bare_floor_permille = 500
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+plains = 100
+
+[[stage.biome]]
+name = "desert"
+temperature_permille = 850
+moisture_permille = -550
+weirdness_permille = 0
+ground = "dune_sand"
+soil = "sand"
+trees_permille = 45
+shrubs_permille = 30
+mushrooms_permille = 0
+bands = []
+patch_ground = "sand"
+patch_permille = 250
+patch_fringe_permille = 300
+slope_ground = "sandstone"
+roughness_permille = 300
+# Worn desert plains belong to the salt flats (the gap: dunes fade out
+# towards a flat).
+erosion_permille = [-1000, 200]
+
+[stage.biome.grass]
+density_permille = 25
+height_min = 3
+height_max = 7
+materials = [
+    "dry_grass",
+    "grass_blade_gold",
+]
+dry_permille = 700
+dry = "dry_grass"
+flowers_permille = 0
+flowers = []
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "dunes"
+amplitude_cm = 500
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 40
+share_permille = 400
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+mesas = 60
+plains = 40
+
+[[stage.biome]]
+name = "badlands"
+temperature_permille = 600
+moisture_permille = -700
+weirdness_permille = 0
+ground = "red_sand"
+soil = "clay_red"
+trees_permille = 12
+shrubs_permille = 40
+mushrooms_permille = 0
+bands = [
+    "clay_red",
+    "clay_orange",
+    "clay_cream",
+    "clay_red",
+    "clay_brown",
+    "clay_orange",
+    "sandstone",
+]
+patch_ground = "clay_orange"
+patch_permille = 200
+patch_fringe_permille = 300
+slope_ground = "clay_orange"
+roughness_permille = 1400
+
+[stage.biome.grass]
+density_permille = 40
+height_min = 3
+height_max = 7
+materials = [
+    "grass_blade_gold",
+    "dry_grass",
+]
+dry_permille = 400
+dry = "dry_grass"
+flowers_permille = 4
+flowers = ["flower_orange"]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "mesas"
+amplitude_cm = 1400
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 160
+share_permille = 450
+size = 2
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+mesas = 60
+plains = 40
+
+[[stage.biome]]
+name = "jungle"
+temperature_permille = 900
+moisture_permille = 650
+weirdness_permille = 0
+ground = "jungle_floor"
+soil = "mud"
+trees_permille = 550
+shrubs_permille = 300
+mushrooms_permille = 300
+bands = []
+patch_ground = "jungle_floor"
+patch_permille = 550
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 1000
+# Worn jungle lowland is tower karst.
+erosion_permille = [-1000, 150]
+# A few of its lake sites are cenotes.
+cenotes_permille = 400
+
+[stage.biome.grass]
+density_permille = 600
+height_min = 6
+height_max = 10
+materials = [
+    "grass_blade_jungle",
+    "grass_blade_dark",
+    "grass_blade",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 12
+flowers = [
+    "flower_orange",
+    "flower_pink",
+    "flower_red",
+]
+understorey_permille = 500
+understorey = "moss"
+bare_floor_permille = 900
+reeds_permille = 60
+reed_shore_cm = 120
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.stand]
+closed_permille = 850
+trees_permille = 920
+bare_floor_permille = 950
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+foothills = 40
+rolling = 60
+
+[[stage.biome]]
+name = "savanna"
+temperature_permille = 850
+moisture_permille = 0
+weirdness_permille = 0
+ground = "turf_dry"
+soil = "dirt"
+trees_permille = 40
+shrubs_permille = 45
+mushrooms_permille = 0
+bands = []
+patch_ground = "dirt"
+patch_permille = 480
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 800
+
+[stage.biome.grass]
+density_permille = 850
+height_min = 6
+height_max = 22
+materials = [
+    "grass_blade_gold",
+    "grass_blade_gold",
+    "dry_grass",
+]
+dry_permille = 450
+dry = "dry_grass"
+flowers_permille = 10
+flowers = [
+    "flower_yellow",
+    "flower_orange",
+]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+knolls = 35
+plains = 45
+rolling = 20
+
+[[stage.biome]]
+name = "taiga"
+temperature_permille = -450
+moisture_permille = 350
+weirdness_permille = 0
+ground = "snow"
+soil = "dirt"
+trees_permille = 650
+shrubs_permille = 120
+mushrooms_permille = 400
+bands = []
+patch_ground = "dirt"
+patch_permille = 100
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 1000
+lake_ice = "ice"
+lake_ice_cm = 50
+
+[stage.biome.grass]
+density_permille = 150
+height_min = 3
+height_max = 7
+materials = [
+    "grass_blade_dark",
+    "grass_blade_dark",
+    "grass_blade_alpine",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 3
+flowers = [
+    "flower_white",
+    "flower_blue",
+]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 550
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.stand]
+closed_permille = 600
+trees_permille = 900
+bare_floor_permille = 850
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+foothills = 30
+knolls = 40
+rolling = 30
+
+[[stage.biome]]
+name = "alpine"
+temperature_permille = -500
+moisture_permille = -450
+weirdness_permille = 0
+ground = "alpine_turf"
+soil = "gravel"
+trees_permille = 25
+shrubs_permille = 40
+mushrooms_permille = 0
+bands = []
+patch_ground = "limestone"
+patch_permille = 200
+patch_fringe_permille = 300
+slope_ground = "gravel"
+roughness_permille = 1300
+
+erosion_permille = [-1000, 200]
+
+[stage.biome.grass]
+density_permille = 650
+height_min = 3
+height_max = 7
+materials = [
+    "grass_blade_alpine",
+    "grass_blade_light",
+    "grass_blade_alpine",
+]
+dry_permille = 80
+dry = "dry_grass"
+flowers_permille = 70
+flowers = [
+    "flower_white",
+    "flower_blue",
+    "flower_violet",
+    "flower_pink",
+]
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+foothills = 100
+
+[[stage.biome]]
+name = "volcanic"
+temperature_permille = 800
+moisture_permille = -350
+weirdness_permille = 900
+ground = "volcanic_ash"
+soil = "basalt"
+trees_permille = 18
+shrubs_permille = 10
+mushrooms_permille = 0
+bands = [
+    "basalt",
+    "basalt",
+    "clay_brown",
+    "stone",
+    "basalt",
+]
+patch_ground = "basalt"
+patch_permille = 400
+patch_fringe_permille = 300
+slope_ground = "basalt"
+roughness_permille = 1300
+erosion_permille = [-1000, 150]
+
+[stage.biome.grass]
+density_permille = 20
+height_min = 2
+height_max = 5
+materials = [
+    "grass_blade_dark",
+    "dry_grass",
+]
+dry_permille = 150
+dry = "dry_grass"
+flowers_permille = 0
+flowers = []
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "volcano"
+amplitude_cm = 7500
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 450
+share_permille = 750
+size = 150
+pools_permille = 120
+reach_cm = 600
+
+[stage.biome.landforms]
+plains = 40
+rolling = 60
+
+[[stage.biome]]
+name = "mushroom"
+temperature_permille = 300
+moisture_permille = 600
+weirdness_permille = 900
+ground = "mycelium"
+soil = "dirt"
+trees_permille = 420
+shrubs_permille = 380
+mushrooms_permille = 1500
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 900
+
+[stage.biome.grass]
+density_permille = 300
+height_min = 3
+height_max = 7
+materials = [
+    "grass_blade_lilac",
+    "grass_blade_dark",
+    "grass_blade_lilac",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 40
+flowers = [
+    "flower_glow",
+    "flower_glow_pink",
+    "flower_violet",
+]
+understorey_permille = 300
+understorey = "moss"
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+knolls = 50
+rolling = 50
+
+[[stage.biome]]
+name = "riverlands"
+temperature_permille = 450
+moisture_permille = 350
+weirdness_permille = 0
+ground = "grass"
+soil = "dirt"
+trees_permille = 150
+shrubs_permille = 120
+mushrooms_permille = 0
+bands = []
+patch_ground = "sand"
+patch_permille = 500
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 600
+
+erosion_permille = [0, 1000]
+[stage.biome.grass]
+density_permille = 900
+height_min = 4
+height_max = 18
+materials = [
+    "grass_blade_dark",
+    "grass_blade",
+    "grass_blade_light",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 30
+flowers = [
+    "flower_yellow",
+    "flower_white",
+    "flower_blue",
+]
+understorey_permille = 450
+understorey = "clover"
+bare_floor_permille = 0
+reeds_permille = 120
+reed_shore_cm = 230
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "flats"
+amplitude_cm = 110
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 150
+share_permille = 450
+size = 160
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+plains = 100
+
+[[stage.biome]]
+name = "fairyland"
+temperature_permille = 350
+moisture_permille = 50
+weirdness_permille = -900
+ground = "fairy_turf"
+soil = "dirt"
+trees_permille = 280
+shrubs_permille = 220
+mushrooms_permille = 500
+bands = []
+patch_ground = ""
+patch_permille = 0
+patch_fringe_permille = 300
+slope_ground = ""
+roughness_permille = 1000
+
+[stage.biome.grass]
+density_permille = 900
+height_min = 5
+height_max = 11
+materials = [
+    "grass_blade_pink",
+    "grass_blade_lilac",
+    "grass_blade_light",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 120
+flowers = [
+    "flower_glow",
+    "flower_glow_pink",
+    "flower_white",
+    "flower_pink",
+    "flower_violet",
+]
+understorey_permille = 400
+understorey = "clover"
+bare_floor_permille = 0
+reeds_permille = 0
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+[stage.biome.landform]
+name = ""
+kind = "none"
+amplitude_cm = 0
+amplitude_min_cm = 0
+octaves = 5
+gain_permille = 500
+warp_cm = 0
+flatten_permille = 0
+wavelength_m = 100
+share_permille = 500
+size = 0
+pools_permille = 0
+reach_cm = 600
+
+[stage.biome.landforms]
+knolls = 50
+rolling = 50
+
+[[stage.biome]]
+name = "glacier"
+# Ice fields: the coldest, wetter climate on young
+# land (low erosion): snow over blue ice, crevasses, seracs.
+temperature_permille = -1000
+moisture_permille = 450
+weirdness_permille = 0
+ground = "snow"
+soil = "ice"
+trees_permille = 0
+shrubs_permille = 0
+mushrooms_permille = 0
+bands = [
+    "ice",
+    "ice",
+    "ice",
+    "snow",
+]
+patch_ground = "ice"
+patch_permille = 220
+patch_fringe_permille = 0
+slope_ground = "ice"
+roughness_permille = 300
+erosion_permille = [-1000, 0]
+lake_ice = "ice"
+lake_ice_cm = 60
+
+[stage.biome.grass]
+density_permille = 0
+height_min = 2
+height_max = 4
+materials = ["dry_grass"]
+flowers_permille = 0
+flowers = []
+
+# Bare blue ice where the wind scours the snow; gravel moraine on the
+# rocky ground the ice leaves on gentle slopes low down (rare: the ice
+# fields between the peaks are gentle too).
+[[stage.biome.surface_rule]]
+slope_permille = [0, 700]
+noise_wavelength_cm = 4000
+noise_permille = [420, 1000]
+surface = "ice"
+under = "ice"
+depth_cm = 100
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+slope_permille = [0, 500]
+noise_wavelength_cm = 2500
+noise_permille = [-1000, -680]
+surface = "gravel"
+under = "stone"
+grass_permille = 0
+
+[stage.biome.landform]
+kind = "crevasses"
+amplitude_cm = 1400
+wavelength_m = 70
+share_permille = 300
+flatten_permille = 1000
+reach_cm = 600
+
+# The tundra's region landforms (the glacier takes its sites).
+[stage.biome.landforms]
+foothills = 30
+knolls = 40
+rolling = 30
+
+[[stage.biome]]
+name = "basalt"
+# Basalt column fields: the volcanic climate on worn
+# land, patches of flat-topped hexagonal columns dusted with ash.
+temperature_permille = 800
+moisture_permille = -350
+weirdness_permille = 900
+ground = "basalt"
+soil = "basalt"
+trees_permille = 10
+shrubs_permille = 20
+mushrooms_permille = 0
+bands = [
+    "basalt",
+    "basalt",
+    "stone",
+    "basalt",
+]
+patch_ground = "volcanic_ash"
+patch_permille = 350
+patch_fringe_permille = 300
+slope_ground = "basalt"
+roughness_permille = 300
+erosion_permille = [300, 1000]
+
+[stage.biome.grass]
+density_permille = 30
+height_min = 2
+height_max = 5
+materials = [
+    "grass_blade_dark",
+    "dry_grass",
+]
+flowers_permille = 0
+flowers = []
+
+# Moss on the low columns by the water.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 1500]
+near_water_cm = 600
+noise_wavelength_cm = 500
+noise_permille = [-300, 1000]
+surface = "moss"
+under = "basalt"
+depth_cm = 30
+grass_permille = 0
+
+[stage.biome.landform]
+kind = "columns"
+amplitude_cm = 500
+wavelength_m = 110
+share_permille = 550
+size = 20
+flatten_permille = 900
+
+# The volcanic land's region landforms.
+[stage.biome.landforms]
+plains = 40
+rolling = 60
+
+[[stage.biome]]
+name = "moor"
+# Peat moors: the cold climate's wettest corner,
+# rolling dark ground with heather, tussocks, many small tarns with reeds
+# and standing dead trees.
+temperature_permille = -600
+moisture_permille = 850
+weirdness_permille = 0
+ground = "moss"
+soil = "mud"
+trees_permille = 35
+shrubs_permille = 120
+mushrooms_permille = 0
+bands = [
+    "stone",
+    "gravel",
+    "stone",
+]
+patch_ground = "mud"
+patch_permille = 250
+patch_fringe_permille = 300
+slope_ground = "dirt"
+roughness_permille = 700
+lakes_permille = 2500
+lake_radius_permille = 550
+
+[stage.biome.grass]
+density_permille = 700
+height_min = 3
+height_max = 7
+materials = [
+    "grass_blade_dark",
+    "grass_blade_alpine",
+    "grass_blade_dark",
+]
+dry_permille = 550
+dry = "dry_grass"
+flowers_permille = 160
+flowers = [
+    "flower_violet",
+    "flower_pink",
+]
+understorey_permille = 300
+understorey = "moss"
+bare_floor_permille = 300
+reeds_permille = 450
+reed_shore_cm = 120
+reed_height = [
+    14,
+    24,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 400
+
+# Tussocks: patches of dry tufts on the ground.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 400]
+noise_wavelength_cm = 350
+noise_permille = [450, 1000]
+surface = "turf_dry"
+under = "mud"
+depth_cm = 30
+grass_permille = 1000
+
+# Black peat by the tarns.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 600]
+near_water_cm = 250
+noise_wavelength_cm = 300
+noise_permille = [-300, 1000]
+surface = "mud"
+under = "mud"
+depth_cm = 60
+grass_permille = 200
+
+# A levelled floor (a playa's pull, no sink and no buttes), so the
+# tarns find level ground.
+[stage.biome.landform]
+kind = "playa"
+share_permille = 0
+reach_cm = 0
+
+[stage.biome.landforms]
+downs = 50
+rolling = 50
+
+[[stage.biome]]
+name = "karst"
+# Tower karst: the jungle's climate on worn land, a
+# levelled wet plain with round limestone towers.
+temperature_permille = 900
+moisture_permille = 650
+weirdness_permille = 0
+ground = "jungle_floor"
+soil = "mud"
+trees_permille = 420
+shrubs_permille = 300
+mushrooms_permille = 200
+bands = [
+    "limestone",
+    "limestone",
+    "stone",
+    "limestone",
+    "white_stone",
+]
+patch_ground = "mud"
+patch_permille = 350
+patch_fringe_permille = 300
+slope_ground = "moss"
+roughness_permille = 1100
+erosion_permille = [300, 1000]
+# Cenotes: more lake sites, most of them shafts.
+lakes_permille = 2000
+cenotes_permille = 700
+
+[stage.biome.grass]
+density_permille = 650
+height_min = 5
+height_max = 10
+materials = [
+    "grass_blade_jungle",
+    "grass_blade_dark",
+    "grass_blade",
+]
+flowers_permille = 10
+flowers = [
+    "flower_orange",
+    "flower_pink",
+]
+understorey_permille = 400
+understorey = "moss"
+bare_floor_permille = 900
+reeds_permille = 120
+reed_shore_cm = 150
+reed_height = [
+    14,
+    22,
+]
+reed = "reed"
+reed_head = "reed_head"
+reed_head_permille = 300
+
+# The towers' faces: vine and moss streaks down the limestone.
+[[stage.biome.surface_rule]]
+slope_permille = [2000, 100000]
+noise_wavelength_cm = 300
+noise_permille = [250, 1000]
+surface = "vine"
+under = "moss"
+depth_cm = 120
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+slope_permille = [2000, 100000]
+noise_wavelength_cm = 800
+noise_permille = [-1000, -400]
+surface = "moss"
+under = "moss"
+depth_cm = 100
+grass_permille = 0
+
+[stage.biome.landform]
+kind = "karst"
+amplitude_cm = 7000
+wavelength_m = 90
+share_permille = 650
+size = 26
+flatten_permille = 800
+
+[stage.biome.landforms]
+plains = 100
+
+[[stage.biome]]
+name = "salt_flat"
+# Dry lake beds: the desert's climate on worn land
+# (high erosion), a sunken salt crust cracked into polygons.
+temperature_permille = 850
+moisture_permille = -550
+weirdness_permille = 0
+ground = "white_stone"
+soil = "clay_cream"
+trees_permille = 0
+shrubs_permille = 6
+mushrooms_permille = 0
+bands = [
+    "clay_cream",
+    "sandstone",
+    "clay_red",
+    "sandstone",
+    "clay_brown",
+]
+patch_ground = "clay_cream"
+patch_permille = 120
+patch_fringe_permille = 0
+slope_ground = "sandstone"
+roughness_permille = 0
+erosion_permille = [450, 1000]
+
+[stage.biome.grass]
+density_permille = 0
+height_min = 2
+height_max = 4
+materials = ["dry_grass"]
+dry_permille = 1000
+dry = "dry_grass"
+flowers_permille = 0
+flowers = []
+
+# The crust lies only on the level floor; slopes are blown sand.
+[[stage.biome.surface_rule]]
+slope_permille = [180, 1300]
+surface = "dune_sand"
+under = "sand"
+grass_permille = 0
+
+# Cracks between the crust's polygons, damp brown mud in broad patches.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 180]
+crack_cell_cm = 450
+crack_width_cm = 22
+surface = "clay_brown"
+under = "clay_cream"
+depth_cm = 40
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+slope_permille = [0, 180]
+noise_wavelength_cm = 2500
+noise_permille = [380, 1000]
+surface = "clay_cream"
+under = "clay_cream"
+grass_permille = 0
+
+[stage.biome.landform]
+kind = "playa"
+amplitude_cm = 900
+wavelength_m = 160
+share_permille = 60
+size = 2
+reach_cm = 250
+
+[stage.biome.landforms]
+plains = 100
+
+[[stage.biome]]
+name = "cloudtop"
+# Chosen by the tepuis' top mask (stage.tepuis), not by the climate.
+temperature_permille = 0
+moisture_permille = 0
+weirdness_permille = 0
+ground = "alpine_turf"
+soil = "dirt"
+trees_permille = 160
+shrubs_permille = 260
+mushrooms_permille = 60
+bands = [
+    "sandstone",
+    "sandstone",
+    "stone",
+    "sandstone",
+    "limestone",
+]
+patch_ground = "moss"
+patch_permille = 280
+patch_fringe_permille = 300
+slope_ground = "moss"
+
+[stage.biome.grass]
+density_permille = 700
+height_min = 3
+height_max = 8
+materials = [
+    "grass_blade_alpine",
+    "grass_blade_jungle",
+    "grass_blade_light",
+]
+dry_permille = 0
+dry = "dry_grass"
+flowers_permille = 60
+flowers = [
+    "flower_glow",
+    "flower_glow_pink",
+    "flower_white",
+    "flower_blue",
+]
+understorey_permille = 300
+understorey = "moss"
+bare_floor_permille = 0
+
+# The top's bare weathered rock.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 2000]
+noise_wavelength_cm = 900
+noise_permille = [400, 1000]
+surface = "stone_cracked"
+under = "stone"
+depth_cm = 60
+grass_permille = 0
+
+# The walls: vine and moss streaks down the banded sandstone.
+[[stage.biome.surface_rule]]
+slope_permille = [2000, 100000]
+noise_wavelength_cm = 350
+noise_permille = [220, 1000]
+surface = "vine"
+under = "moss"
+depth_cm = 150
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+slope_permille = [2000, 100000]
+noise_wavelength_cm = 900
+noise_permille = [-1000, -380]
+surface = "moss"
+under = "moss"
+depth_cm = 120
+grass_permille = 0
+
+[[stage.biome]]
+name = "scar"
+# Chosen by the craters' mask (scar_biome), not by the climate.
+temperature_permille = 0
+moisture_permille = 0
+weirdness_permille = 0
+ground = "ash"
+soil = "volcanic_ash"
+trees_permille = 120
+shrubs_permille = 15
+mushrooms_permille = 0
+bands = [
+    "basalt",
+    "stone_cracked",
+    "stone",
+    "basalt",
+    "obsidian",
+]
+patch_ground = "charcoal"
+patch_permille = 200
+patch_fringe_permille = 300
+slope_ground = "stone_cracked"
+
+[stage.biome.grass]
+density_permille = 260
+height_min = 2
+height_max = 7
+materials = [
+    "dry_grass",
+    "grass_blade_gold",
+]
+dry_permille = 700
+dry = "dry_grass"
+flowers_permille = 0
+flowers = []
+understorey_permille = 0
+understorey = ""
+bare_floor_permille = 0
+
+# Zones by the scar influence (1000 at the centre): the glassed bowl
+# (slag, obsidian glints), its glassed inner wall, the shattered ejecta
+# ring, the ash blast field with charcoal; the fringe keeps the biome's
+# ash and dry grass.
+[[stage.biome.surface_rule]]
+scar_permille = [760, 1000]
+noise_wavelength_cm = 700
+noise_permille = [380, 1000]
+surface = "obsidian"
+under = "slag"
+depth_cm = 120
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [760, 1000]
+surface = "slag"
+under = "slag"
+depth_cm = 120
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [640, 760]
+noise_wavelength_cm = 400
+noise_permille = [-1000, -250]
+surface = "obsidian"
+under = "slag"
+depth_cm = 100
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [640, 760]
+surface = "slag"
+under = "stone_cracked"
+depth_cm = 100
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [500, 640]
+noise_wavelength_cm = 500
+noise_permille = [250, 1000]
+surface = "stone_cracked"
+under = "stone_shattered"
+depth_cm = 100
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [500, 640]
+surface = "stone_shattered"
+under = "stone_cracked"
+depth_cm = 100
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [250, 500]
+noise_wavelength_cm = 600
+noise_permille = [300, 1000]
+surface = "charcoal"
+under = "volcanic_ash"
+grass_permille = 0
+
+[[stage.biome.surface_rule]]
+scar_permille = [250, 500]
+surface = "ash"
+under = "volcanic_ash"
+grass_permille = 100
+
+[[stage.biome]]
+name = "basalt_coast"
+# Coastal basalt column fields:
+# chosen by the coast_columns mask, not by the climate. Columns step down
+# into the sea, moss and dark grass on the low ones.
+temperature_permille = 0
+moisture_permille = 0
+weirdness_permille = 0
+ground = "basalt"
+soil = "basalt"
+trees_permille = 10
+shrubs_permille = 20
+mushrooms_permille = 0
+bands = [
+    "basalt",
+    "basalt",
+    "stone",
+    "basalt",
+]
+patch_ground = "moss"
+patch_permille = 250
+patch_fringe_permille = 300
+slope_ground = "basalt"
+roughness_permille = 300
+
+[stage.biome.grass]
+density_permille = 120
+height_min = 2
+height_max = 5
+materials = [
+    "grass_blade_dark",
+    "dry_grass",
+]
+flowers_permille = 0
+flowers = []
+
+# Moss on the low columns by the water.
+[[stage.biome.surface_rule]]
+slope_permille = [0, 1500]
+near_water_cm = 600
+noise_wavelength_cm = 500
+noise_permille = [-300, 1000]
+surface = "moss"
+under = "basalt"
+depth_cm = 30
+grass_permille = 0
+
+[stage.biome.landform]
+kind = "columns"
+amplitude_cm = 600
+wavelength_m = 70
+share_permille = 750
+size = 20
+flatten_permille = 900
+
+# The coast's region landforms.
+[stage.biome.landforms]
+plains = 70
+rolling = 30
+
+[[stage]]
+kind = "caves"
+max_lod = 0
+max_depth_cm = 1400
+threshold_ppm = 13000
+tunnel_wavelength_cm = 4200
+tunnel_squash_permille = 1700
+cavern_wavelength_cm = 7000
+cavern_squash_permille = 2400
+cavern_level_permille = 420
+cavern_gain = 12
+region_wavelength_m = 260
+region_start_permille = 400
+region_full_permille = 750
+roof_cm = 300
+fade_cm = 500
+floor_cm = -12000
+floor_fade_cm = 1000
+lava_level_cm = -9000
+lava = "lava"
+width_wavelength_cm = 6000
+width_permille = [500, 2600]
+cheese_wavelength_cm = 9000
+cheese_squash_permille = 1400
+cheese_level_permille = 380
+cheese_gain = 10
+entrance_wavelength_m = 300
+entrance_permille = 350
+entrance_slope_permille = 350
+surface_max_lod = 1
+
+[[stage.layer]]
+depth_min_cm = 2800
+depth_max_cm = 4200
+fade_cm = 400
+threshold_ppm = 10000
+tunnel_wavelength_cm = 5000
+tunnel_squash_permille = 2000
+cavern_wavelength_cm = 8000
+cavern_squash_permille = 2600
+cavern_level_permille = 450
+cavern_gain = 12
+region_wavelength_m = 300
+region_permille = 300
+ground_max_cm = 6000
+
+[[stage.layer]]
+depth_min_cm = 5000
+depth_max_cm = 6600
+fade_cm = 400
+threshold_ppm = 10000
+tunnel_wavelength_cm = 5600
+tunnel_squash_permille = 2000
+cavern_wavelength_cm = 8000
+cavern_squash_permille = 2600
+cavern_level_permille = 450
+cavern_gain = 12
+region_wavelength_m = 320
+region_permille = 280
+ground_max_cm = 6000
+
+[[stage.layer]]
+depth_min_cm = 7400
+depth_max_cm = 10000
+fade_cm = 400
+threshold_ppm = 10000
+tunnel_wavelength_cm = 6000
+tunnel_squash_permille = 2000
+cavern_wavelength_cm = 9000
+cavern_squash_permille = 2600
+cavern_level_permille = 380
+cavern_gain = 12
+region_wavelength_m = 360
+region_permille = 300
+ground_max_cm = 6000
+
+[[stage.layer]]
+depth_min_cm = 2600
+depth_max_cm = 10000
+fade_cm = 300
+threshold_ppm = 6000
+tunnel_wavelength_cm = 2600
+tunnel_squash_permille = 120
+cavern_wavelength_cm = 8000
+cavern_squash_permille = 2600
+cavern_level_permille = 2000
+cavern_gain = 12
+region_wavelength_m = 420
+region_permille = 160
+ground_max_cm = 6000
+
+# Dry underground rivers: winding channels 7 m wide
+# and 3.5 m tall, 14-21 m under the ground (below the deepest river bed,
+# 12 m: the deep floors are not capped under water), flat-floored, in a
+# quarter of the land.
+[[stage.layer]]
+depth_min_cm = 1400
+depth_max_cm = 2100
+tunnel_wavelength_cm = 18000
+region_wavelength_m = 350
+region_permille = 250
+ground_max_cm = 6000
+channel_width_cm = 700
+channel_height_cm = 350
+
+[[stage]]
+kind = "ores"
+shell_permille = 300
+hosts = [
+    "stone",
+    "limestone",
+]
+
+[[stage.ore]]
+material = "ore_coal"
+depth_min_cm = 200
+depth_max_cm = 4500
+wavelength_cm = 900
+width_permille = 60
+patch_wavelength_cm = 1800
+patch_permille = 450
+
+[[stage.ore]]
+material = "ore_iron"
+depth_min_cm = 800
+depth_max_cm = 7000
+wavelength_cm = 700
+width_permille = 50
+patch_wavelength_cm = 1400
+patch_permille = 380
+
+[[stage.ore]]
+material = "ore_copper"
+depth_min_cm = 1000
+depth_max_cm = 6500
+wavelength_cm = 800
+width_permille = 45
+patch_wavelength_cm = 1600
+patch_permille = 320
+
+[[stage.ore]]
+material = "ore_gold"
+depth_min_cm = 4000
+depth_max_cm = 10500
+wavelength_cm = 600
+width_permille = 40
+patch_wavelength_cm = 1200
+patch_permille = 260
+
+[[stage.ore]]
+material = "ore_cobalt"
+depth_min_cm = 5500
+depth_max_cm = 10500
+wavelength_cm = 700
+width_permille = 40
+patch_wavelength_cm = 1400
+patch_permille = 260
+
+[[stage]]
+kind = "grotto"
+cell_cm = 160
+moss = "glow_moss"
+moss_on = [
+    "stone",
+    "limestone",
+]
+moss_wavelength_cm = 1200
+moss_permille = 300
+
+[[stage.feature]]
+shape = "stalactite"
+materials = ["dripstone"]
+chance_permille = 300
+length_min_cm = 50
+length_max_cm = 260
+radius_min_cm = 15
+radius_max_cm = 55
+depth_min_cm = 0
+region_wavelength_m = 0
+region_permille = 1000
+
+[[stage.feature]]
+shape = "stalagmite"
+materials = ["dripstone"]
+chance_permille = 200
+length_min_cm = 40
+length_max_cm = 170
+radius_min_cm = 20
+radius_max_cm = 60
+depth_min_cm = 0
+region_wavelength_m = 0
+region_permille = 1000
+
+[[stage.feature]]
+shape = "column"
+materials = ["dripstone"]
+chance_permille = 70
+length_min_cm = 150
+length_max_cm = 600
+radius_min_cm = 40
+radius_max_cm = 110
+depth_min_cm = 0
+region_wavelength_m = 0
+region_permille = 1000
+
+[[stage.feature]]
+shape = "crystals"
+materials = [
+    "amethyst",
+    "sapphire",
+    "emerald",
+    "ruby",
+    "quartz",
+]
+chance_permille = 160
+length_min_cm = 50
+length_max_cm = 160
+radius_min_cm = 12
+radius_max_cm = 28
+depth_min_cm = 0
+region_wavelength_m = 140
+region_permille = 350
+
+[[stage.feature]]
+shape = "crystals"
+materials = [
+    "glow_crystal",
+    "glow_crystal_rose",
+]
+chance_permille = 150
+length_min_cm = 60
+length_max_cm = 190
+radius_min_cm = 12
+radius_max_cm = 26
+depth_min_cm = 8000
+region_wavelength_m = 180
+region_permille = 400
+
+[[stage.feature]]
+shape = "mushroom"
+materials = [
+    "glowcap",
+    "glowcap_stem",
+]
+chance_permille = 140
+length_min_cm = 40
+length_max_cm = 170
+radius_min_cm = 25
+radius_max_cm = 80
+depth_min_cm = 0
+region_wavelength_m = 160
+region_permille = 400
+
+[[stage]]
+kind = "collapse"
+per_km2 = 40
+radius_min_cm = 300
+radius_max_cm = 900
+depth_min_cm = 500
+depth_max_cm = 1200
+cone_permille = 600
+cone_slope_permille = 700
+stone_permille = 300
+shaft_permille = 250
+shaft_radius_min_cm = 250
+shaft_radius_max_cm = 500
+shaft_depth_min_cm = 3000
+shaft_depth_max_cm = 5200
+rubble = "gravel"
+blocks = "stone"
+
+[[stage]]
+kind = "flora"
+coarse_hide_permille = 6000
+meadow_ramp = [
+    "grass_blade_dark",
+    "grass_blade",
+    "grass_blade_light",
+]
+meadow_flowers = [
+    "flower_red",
+    "flower_yellow",
+]
+meadow_dry = "dry_grass"
+pebbles = [
+    "gravel",
+    "stone",
+]
+mushroom_cap = "mushroom"
+mushroom_stem = "mushroom_stem"
+
+[[stage]]
+kind = "props"
+cell_cm = 1000
+reach_cm = 520
+boulder_permille = 30
+slope_boulder_permille = 300
+boulder_max_slope_permille = 1100
+boulder_radius_cm = [
+    45,
+    110,
+]
+outcrop_permille = 700
+outcrop_radius_cm = [
+    90,
+    190,
+]
+moss_permille = 150
+forest_moss_permille = 800
+log_permille = 150
+log_max_slope_permille = 350
+log_half_length_cm = [
+    110,
+    210,
+]
+log_radius_cm = [
+    22,
+    36,
+]
+# Deadwood: stumps among the logs, and a closed
+# stand's old growth holds 2.5 times as much of both.
+old_growth_permille = 1500
+stump_permille = 60
+stump_height_cm = [30, 90]
+stump_radius_cm = [22, 40]
+# Near craters: trunks thrown down radially, root
+# plates towards the centre, burnt nearer it; boulders over the ejecta.
+scar_trunk_permille = 450
+scar_trunk_band_permille = [30, 470]
+scar_trunk_half_length_cm = [200, 380]
+scar_burnt_permille = 280
+scar_boulder_permille = 160
+scar_boulder_band_permille = [300, 720]
+scar_trunk = "wood_dead"
+scar_trunk_burnt = "charcoal"
+scar_roots = "dirt_loose"
+log = "wood"
+moss = "moss"
+speckle = "gravel"
+
+[[stage]]
+kind = "trees"
+tree_cell_cm = 900
+shrub_cell_cm = 450
+stand_cell_cm = 440
+# Clearings and groves: 6 % of the ground grows no
+# tree; birches, poplars, blossoms and maples gather in groves.
+clearing_permille = 60
+clearing_wavelength_m = 120
+grove_wavelength_m = 200
+# A clearing's middle grows a third more of its blades as flowers; a
+# 10 m strip beyond lake and river banks holds a line of trees (at least
+# a 50 % chance a cell), willows and poplars first.
+clearing_flowers_permille = 300
+waterside_m = 10
+waterside_chance_permille = 500
+# The far levels' plants (0: off, the levels' plants as
+# at level 0): from this lod the closed stands grow from a grid twice
+# stand_cell_cm with twice the crown (a quarter of the trees to grow),
+# and from no_shrubs_from_lod no shrubs grow. 6 is the levels 6 and 7 of
+# eight.
+coarse_stands_from_lod = 0
+no_shrubs_from_lod = 0
+
+[[stage.species]]
+name = "maple"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "maple5"
+leaf_size_vox = [
+    20,
+    30,
+]
+cluster_size = [
+    4,
+    6,
+]
+leaf_materials = [
+    "leaves_red",
+    "leaves_orange",
+    "leaves_yellow",
+]
+colour_variation_permille = 800
+wood = "wood"
+height_cm = [
+    900,
+    1300,
+]
+trunk_radius_cm = [
+    18,
+    30,
+]
+crown_radius_cm = [
+    380,
+    480,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    3,
+    4,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Tree line: broadleaves give way to conifers over 70 m.
+altitude_cm = [-100000, 7000]
+grove_permille = 300
+slope_permille = [0, 450]
+moisture_permille = [100, 1000]
+
+[stage.species.biomes]
+forest = 2
+meadow = 2
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "oak"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "leaves",
+    "leaves_light",
+    "leaves_deep",
+]
+colour_variation_permille = 600
+wood = "wood"
+height_cm = [
+    750,
+    1150,
+]
+trunk_radius_cm = [
+    18,
+    32,
+]
+crown_radius_cm = [
+    360,
+    480,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Tree line: broadleaves give way to conifers over 70 m.
+altitude_cm = [-100000, 7000]
+grove_permille = 200
+slope_permille = [0, 450]
+
+[stage.species.biomes]
+forest = 4
+meadow = 3
+riverlands = 1
+swamp = 2
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "pine"
+kind = "conifer"
+leaf_style = "leaves"
+leaf_shape = "needles"
+leaf_size_vox = [
+    9,
+    15,
+]
+cluster_size = [
+    2,
+    3,
+]
+leaf_materials = [
+    "needles",
+    "dark_leaves",
+]
+colour_variation_permille = 400
+wood = "bark"
+height_cm = [
+    1000,
+    1500,
+]
+trunk_radius_cm = [
+    14,
+    24,
+]
+crown_radius_cm = [
+    180,
+    260,
+]
+branches = [
+    9,
+    13,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+moisture_permille = [-1000, 300]
+
+[stage.species.biomes]
+forest = 3
+meadow = 1
+taiga = 2
+tundra = 6
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 8
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 35
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 40
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 12
+
+[[stage.species.size]]
+name = "emergent"
+weight = 3
+closed_weight = 5
+height_permille = [
+    1700,
+    2000,
+]
+trunk_permille = 1800
+crown_permille = 1400
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 5
+
+[[stage.species]]
+name = "birch"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "long"
+leaf_size_vox = [
+    8,
+    14,
+]
+cluster_size = [
+    5,
+    8,
+]
+leaf_materials = [
+    "leaves_yellow",
+    "leaves_light",
+]
+colour_variation_permille = 500
+wood = "bark_light"
+height_cm = [
+    900,
+    1300,
+]
+trunk_radius_cm = [
+    12,
+    18,
+]
+crown_radius_cm = [
+    220,
+    300,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    2,
+    4,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Birches climb higher than the other broadleaves.
+altitude_cm = [-100000, 11000]
+grove_permille = 600
+slope_permille = [0, 600]
+
+[stage.species.biomes]
+forest = 1
+meadow = 1
+swamp = 1
+taiga = 1
+tundra = 1
+moor = 2
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "pompom"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "clump"
+leaf_size_vox = [
+    10,
+    16,
+]
+cluster_size = [
+    1,
+    2,
+]
+leaf_materials = [
+    "leaves_light",
+    "leaves",
+    "leaves_magenta",
+]
+colour_variation_permille = 350
+wood = "wood"
+height_cm = [
+    700,
+    1000,
+]
+trunk_radius_cm = [
+    14,
+    22,
+]
+crown_radius_cm = [
+    260,
+    340,
+]
+branches = [
+    4,
+    6,
+]
+twigs = [
+    1,
+    2,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+meadow = 2
+steppe = 2
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "bush"
+kind = "shrub"
+leaf_style = "bush"
+leaf_shape = "round"
+leaf_size_vox = [
+    8,
+    12,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "leaves",
+    "dark_leaves",
+]
+colour_variation_permille = 300
+wood = "wood"
+height_cm = [
+    60,
+    120,
+]
+trunk_radius_cm = [
+    3,
+    5,
+]
+crown_radius_cm = [
+    45,
+    85,
+]
+branches = [
+    2,
+    4,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+forest = 3
+meadow = 2
+riverlands = 2
+steppe = 2
+swamp = 3
+taiga = 1
+tundra = 1
+moor = 3
+
+[[stage.species]]
+name = "saguaro"
+kind = "cactus"
+leaf_style = "leaves"
+leaf_shape = "clump"
+leaf_size_vox = [
+    4,
+    6,
+]
+cluster_size = [
+    1,
+    2,
+]
+leaf_materials = ["cactus_flower"]
+colour_variation_permille = 0
+wood = "cactus"
+height_cm = [
+    250,
+    550,
+]
+trunk_radius_cm = [
+    22,
+    34,
+]
+crown_radius_cm = [
+    100,
+    100,
+]
+branches = [
+    0,
+    3,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+badlands = 2
+desert = 6
+
+[[stage.species]]
+name = "palm"
+kind = "palm"
+leaf_style = "leaves"
+leaf_shape = "frond"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "palm_frond",
+    "palm_frond_dark",
+]
+colour_variation_permille = 600
+wood = "palm_wood"
+height_cm = [
+    600,
+    1100,
+]
+trunk_radius_cm = [
+    15,
+    22,
+]
+crown_radius_cm = [
+    300,
+    420,
+]
+branches = [
+    8,
+    12,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+desert = 1
+jungle = 2
+karst = 2
+savanna = 1
+
+[[stage.species]]
+name = "acacia"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "round"
+leaf_size_vox = [
+    5,
+    9,
+]
+cluster_size = [
+    7,
+    10,
+]
+leaf_materials = [
+    "acacia_leaves",
+    "leaves_light",
+]
+colour_variation_permille = 350
+wood = "bark"
+height_cm = [
+    550,
+    800,
+]
+trunk_radius_cm = [
+    16,
+    24,
+]
+crown_radius_cm = [
+    420,
+    500,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 320
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+moisture_permille = [-1000, 200]
+
+[stage.species.biomes]
+savanna = 6
+steppe = 1
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "kapok"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "round"
+leaf_size_vox = [
+    10,
+    16,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "jungle_leaves",
+    "jungle_leaves_light",
+    "leaves_deep",
+]
+colour_variation_permille = 650
+wood = "bark_light"
+height_cm = [
+    1350,
+    1600,
+]
+trunk_radius_cm = [
+    32,
+    42,
+]
+crown_radius_cm = [
+    420,
+    500,
+]
+branches = [
+    7,
+    9,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 700
+vines_permille = 150
+vine_length_cm = [
+    150,
+    650,
+]
+vine = "vine"
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+jungle = 4
+karst = 4
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 20
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "emergent"
+weight = 12
+closed_weight = 16
+height_permille = [
+    1700,
+    2000,
+]
+trunk_permille = 1800
+crown_permille = 1400
+leaf_permille = 1000
+
+[[stage.species]]
+name = "jungle_tree"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "long"
+leaf_size_vox = [
+    14,
+    22,
+]
+cluster_size = [
+    5,
+    8,
+]
+leaf_materials = [
+    "jungle_leaves_light",
+    "jungle_leaves",
+]
+colour_variation_permille = 500
+wood = "wood"
+height_cm = [
+    900,
+    1300,
+]
+trunk_radius_cm = [
+    18,
+    28,
+]
+crown_radius_cm = [
+    320,
+    420,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 110
+vine_length_cm = [
+    100,
+    450,
+]
+vine = "vine"
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+jungle = 5
+karst = 5
+swamp = 1
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "emergent"
+weight = 4
+closed_weight = 6
+height_permille = [
+    1700,
+    2000,
+]
+trunk_permille = 1800
+crown_permille = 1400
+leaf_permille = 1000
+
+[[stage.species]]
+name = "spruce"
+kind = "conifer"
+leaf_style = "leaves"
+leaf_shape = "needles"
+leaf_size_vox = [
+    8,
+    13,
+]
+cluster_size = [
+    2,
+    3,
+]
+leaf_materials = [
+    "needles_blue",
+    "needles_snow",
+    "needles",
+]
+colour_variation_permille = 650
+wood = "bark"
+height_cm = [
+    1000,
+    1550,
+]
+trunk_radius_cm = [
+    14,
+    22,
+]
+crown_radius_cm = [
+    150,
+    220,
+]
+branches = [
+    11,
+    15,
+]
+twigs = [
+    3,
+    4,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+alpine = 1
+taiga = 6
+tundra = 2
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 8
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 35
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 40
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 12
+
+[[stage.species.size]]
+name = "emergent"
+weight = 3
+closed_weight = 5
+height_permille = [
+    1700,
+    2000,
+]
+trunk_permille = 1800
+crown_permille = 1400
+leaf_permille = 1000
+
+[stage.species.size.biomes]
+taiga = 5
+
+[[stage.species]]
+name = "dwarf_pine"
+kind = "conifer"
+leaf_style = "leaves"
+leaf_shape = "needles"
+leaf_size_vox = [
+    7,
+    11,
+]
+cluster_size = [
+    2,
+    3,
+]
+leaf_materials = [
+    "needles",
+    "dark_leaves",
+    "needles_snow",
+]
+colour_variation_permille = 300
+wood = "bark"
+height_cm = [
+    220,
+    420,
+]
+trunk_radius_cm = [
+    10,
+    16,
+]
+crown_radius_cm = [
+    130,
+    190,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    2,
+    3,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Only high up.
+altitude_cm = [5000, 100000]
+[stage.species.biomes]
+cloudtop = 6
+alpine = 5
+tundra = 1
+
+[[stage.species]]
+name = "willow"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "long"
+leaf_size_vox = [
+    8,
+    12,
+]
+cluster_size = [
+    4,
+    6,
+]
+leaf_materials = [
+    "willow_leaves",
+    "leaves_light",
+]
+colour_variation_permille = 400
+wood = "bark"
+height_cm = [
+    800,
+    1100,
+]
+trunk_radius_cm = [
+    22,
+    32,
+]
+crown_radius_cm = [
+    380,
+    470,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    4,
+]
+crown_squash_permille = 800
+vines_permille = 700
+vine_length_cm = [
+    150,
+    420,
+]
+vine = "willow_leaves"
+bare = false
+shrub_grid = false
+
+# Tree line: broadleaves give way to conifers over 70 m.
+altitude_cm = [-100000, 7000]
+waterside_weight = 8
+
+[stage.species.biomes]
+riverlands = 4
+swamp = 3
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "poplar"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "round"
+leaf_size_vox = [
+    7,
+    11,
+]
+cluster_size = [
+    5,
+    7,
+]
+leaf_materials = [
+    "leaves_light",
+    "leaves",
+    "leaves_yellow",
+]
+colour_variation_permille = 450
+wood = "bark_light"
+height_cm = [
+    1200,
+    1550,
+]
+trunk_radius_cm = [
+    16,
+    22,
+]
+crown_radius_cm = [
+    150,
+    200,
+]
+branches = [
+    8,
+    10,
+]
+twigs = [
+    2,
+    4,
+]
+crown_squash_permille = 2600
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Tree line: broadleaves give way to conifers over 70 m.
+altitude_cm = [-100000, 7000]
+grove_permille = 500
+waterside_weight = 3
+
+[stage.species.biomes]
+meadow = 1
+riverlands = 3
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "dead_tree"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = ["wood_dead"]
+colour_variation_permille = 600
+wood = "wood_dead"
+height_cm = [
+    450,
+    800,
+]
+trunk_radius_cm = [
+    14,
+    22,
+]
+crown_radius_cm = [
+    220,
+    320,
+]
+branches = [
+    4,
+    6,
+]
+twigs = [
+    2,
+    3,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = true
+shrub_grid = false
+
+[stage.species.biomes]
+badlands = 2
+desert = 1
+scar = 6
+volcanic = 4
+basalt = 4
+moor = 5
+
+[[stage.species]]
+name = "giant_toadstool"
+kind = "mushroom"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "mushroom_cap_red",
+    "mushroom_cap_spots",
+]
+colour_variation_permille = 600
+wood = "mushroom_gills"
+height_cm = [
+    350,
+    900,
+]
+trunk_radius_cm = [
+    30,
+    55,
+]
+crown_radius_cm = [
+    200,
+    420,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+fairyland = 1
+mushroom = 4
+
+[[stage.species]]
+name = "giant_glowcap"
+kind = "mushroom"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "mushroom_cap_violet",
+    "glowcap",
+]
+colour_variation_permille = 600
+wood = "glowcap_stem"
+height_cm = [
+    500,
+    1200,
+]
+trunk_radius_cm = [
+    25,
+    45,
+]
+crown_radius_cm = [
+    250,
+    480,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+mushroom = 3
+
+[[stage.species]]
+name = "fairy_tree"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "clump"
+leaf_size_vox = [
+    12,
+    20,
+]
+cluster_size = [
+    1,
+    2,
+]
+leaf_materials = [
+    "leaves_pink",
+    "leaves_lavender",
+    "leaves_mint",
+]
+colour_variation_permille = 700
+wood = "bark_fairy"
+height_cm = [
+    800,
+    1250,
+]
+trunk_radius_cm = [
+    12,
+    18,
+]
+crown_radius_cm = [
+    300,
+    400,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    1,
+    2,
+]
+crown_squash_permille = 1300
+vines_permille = 150
+vine_length_cm = [
+    80,
+    260,
+]
+vine = "leaves_lavender"
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+fairyland = 5
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "blossom"
+kind = "broadleaf"
+leaf_style = "leaves"
+leaf_shape = "round"
+leaf_size_vox = [
+    6,
+    10,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "leaves_pink",
+    "leaves_lavender",
+]
+colour_variation_permille = 450
+wood = "bark"
+height_cm = [
+    550,
+    850,
+]
+trunk_radius_cm = [
+    14,
+    20,
+]
+crown_radius_cm = [
+    300,
+    380,
+]
+branches = [
+    5,
+    7,
+]
+twigs = [
+    3,
+    4,
+]
+crown_squash_permille = 750
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+# Tree line: broadleaves give way to conifers over 70 m.
+altitude_cm = [-100000, 7000]
+grove_permille = 700
+[stage.species.biomes]
+fairyland = 3
+meadow = 1
+
+[[stage.species.size]]
+name = "sapling"
+weight = 15
+closed_weight = 8
+height_permille = [
+    200,
+    350,
+]
+trunk_permille = 350
+crown_permille = 350
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "young"
+weight = 25
+closed_weight = 17
+height_permille = [
+    450,
+    650,
+]
+trunk_permille = 600
+crown_permille = 650
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "mature"
+weight = 45
+closed_weight = 50
+height_permille = [
+    950,
+    1050,
+]
+trunk_permille = 1000
+crown_permille = 1000
+leaf_permille = 1000
+
+[[stage.species.size]]
+name = "veteran"
+weight = 12
+closed_weight = 20
+height_permille = [
+    1200,
+    1400,
+]
+trunk_permille = 1500
+crown_permille = 1300
+leaf_permille = 1000
+
+[[stage.species]]
+name = "fern"
+kind = "shrub"
+leaf_style = "leaves"
+leaf_shape = "frond"
+leaf_size_vox = [
+    14,
+    22,
+]
+cluster_size = [
+    4,
+    6,
+]
+leaf_materials = [
+    "fern",
+    "fern_light",
+]
+colour_variation_permille = 500
+wood = "fern"
+height_cm = [
+    25,
+    45,
+]
+trunk_radius_cm = [
+    2,
+    3,
+]
+crown_radius_cm = [
+    40,
+    70,
+]
+branches = [
+    2,
+    3,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+cloudtop = 8
+fairyland = 1
+forest = 2
+jungle = 6
+karst = 6
+swamp = 2
+taiga = 1
+
+[[stage.species]]
+name = "scrub"
+kind = "shrub"
+leaf_style = "bush"
+leaf_shape = "round"
+leaf_size_vox = [
+    6,
+    9,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "acacia_leaves",
+    "leaves_light",
+]
+colour_variation_permille = 400
+wood = "wood"
+height_cm = [
+    40,
+    80,
+]
+trunk_radius_cm = [
+    3,
+    4,
+]
+crown_radius_cm = [
+    30,
+    60,
+]
+branches = [
+    2,
+    3,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+alpine = 2
+badlands = 3
+desert = 3
+savanna = 3
+scar = 1
+steppe = 1
+volcanic = 1
+
+[[stage.species]]
+name = "fairy_bush"
+kind = "shrub"
+leaf_style = "bush"
+leaf_shape = "round"
+leaf_size_vox = [
+    8,
+    12,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "leaves_lavender",
+    "leaves_pink",
+    "leaves_mint",
+]
+colour_variation_permille = 600
+wood = "wood"
+height_cm = [
+    50,
+    110,
+]
+trunk_radius_cm = [
+    3,
+    5,
+]
+crown_radius_cm = [
+    45,
+    80,
+]
+branches = [
+    2,
+    4,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = false
+
+[stage.species.biomes]
+fairyland = 4
+
+[[stage.species]]
+name = "toadstool"
+kind = "mushroom"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "mushroom_cap_red",
+    "mushroom_cap_spots",
+]
+colour_variation_permille = 600
+wood = "mushroom_gills"
+height_cm = [
+    30,
+    90,
+]
+trunk_radius_cm = [
+    5,
+    9,
+]
+crown_radius_cm = [
+    20,
+    45,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = true
+
+[stage.species.biomes]
+fairyland = 1
+forest = 1
+mushroom = 3
+
+[[stage.species]]
+name = "glowshroom"
+kind = "mushroom"
+leaf_style = "leaves"
+leaf_shape = "oak"
+leaf_size_vox = [
+    10,
+    20,
+]
+cluster_size = [
+    6,
+    9,
+]
+leaf_materials = [
+    "glowcap",
+    "mushroom_cap_violet",
+]
+colour_variation_permille = 600
+wood = "glowcap_stem"
+height_cm = [
+    30,
+    110,
+]
+trunk_radius_cm = [
+    5,
+    9,
+]
+crown_radius_cm = [
+    20,
+    50,
+]
+branches = [
+    6,
+    8,
+]
+twigs = [
+    3,
+    5,
+]
+crown_squash_permille = 1000
+vines_permille = 0
+vine_length_cm = [
+    100,
+    300,
+]
+vine = ""
+bare = false
+shrub_grid = true
+
+[stage.species.biomes]
+cloudtop = 2
+fairyland = 1
+mushroom = 3
+
+[[stage]]
+kind = "formations"
+cell_m = 90
+spawn_clear_m = 170
+
+[[stage.formation]]
+shape = "spire"
+chance_permille = 140
+height_min_cm = 1800
+height_max_cm = 5000
+radius_min_cm = 250
+radius_max_cm = 600
+span_min_cm = 0
+span_max_cm = 0
+material = ""
+cap = ""
+ground_min_cm = 150
+region_wavelength_m = 700
+region_permille = 400
+biomes = []
+
+[[stage.formation]]
+shape = "hoodoo"
+chance_permille = 120
+height_min_cm = 500
+height_max_cm = 1400
+radius_min_cm = 110
+radius_max_cm = 250
+span_min_cm = 600
+span_max_cm = 1600
+material = ""
+cap = "sandstone"
+ground_min_cm = 150
+region_wavelength_m = 600
+region_permille = 500
+biomes = [
+    "badlands",
+    "desert",
+    "savanna",
+    "steppe",
+]
+
+# Seracs: ice pinnacles on the glaciers.
+[[stage.formation]]
+shape = "spire"
+chance_permille = 450
+height_min_cm = 600
+height_max_cm = 1600
+radius_min_cm = 150
+radius_max_cm = 350
+span_min_cm = 0
+span_max_cm = 0
+material = "ice"
+cap = "snow"
+ground_min_cm = 150
+region_wavelength_m = 300
+region_permille = 1000
+biomes = ["glacier"]
+
+[[stage.formation]]
+shape = "arch"
+chance_permille = 90
+height_min_cm = 1400
+height_max_cm = 3000
+radius_min_cm = 160
+radius_max_cm = 300
+span_min_cm = 1800
+span_max_cm = 3800
+material = ""
+cap = ""
+ground_min_cm = 150
+region_wavelength_m = 800
+region_permille = 350
+biomes = []
+
+[[stage]]
+kind = "islands"
+cell_m = 320
+chance_permille = 300
+altitude_min_cm = 13000
+altitude_max_cm = 22000
+clearance_cm = 5000
+radius_min_cm = 1400
+radius_max_cm = 3800
+depth_permille = 900
+spawn_clear_m = 200
+surface = "grass"
+soil = "dirt"
+rock = ""
+blades = [
+    "grass_blade_dark",
+    "grass_blade",
+    "grass_blade_light",
+]
+blade_permille = 650
+flowers = [
+    "flower_pink",
+    "flower_white",
+    "flower_violet",
+    "flower_blue",
+]
+flower_permille = 40
+species = [
+    "pompom",
+    "birch",
+    "blossom",
+]
+tree_cell_cm = 800
+tree_permille = 420
+
+[[stage]]
+kind = "water"
+sea = true
+sea_level_cm = 0
+lakes_per_km2 = 24
+lake_radius_min_cm = 800
+lake_radius_max_cm = 1800
+lake_depth_min_cm = 150
+lake_depth_max_cm = 450
+outlet_percent = 100
+outlet_head_cm = 50
+outlet_width_cm = 250
+outlet_run_cm = 1400
+lake_cell_m = 128
+lake_lobe_permille = 150
+rim_margin_cm = 15
+water = "water"
+bed = "sand"
+
+[stage.rivers]
+rivers_per_km2 = 8
+width_head_cm = 300
+width_mouth_cm = 1100
+depth_head_cm = 80
+depth_mouth_cm = 220
+spring_height_cm = 300
+max_incision_cm = 1000
+valley_slope_permille = 900
+valley_slope_mouth_permille = 300
+valley_max_cm = 3200
+flow_length_m = 400
+cell_m = 320
+step_cm = 500
+max_steps = 300
+
+# Cenotes (the karst's lake sites): shafts 15-30 m
+# across, the water 4-7 m under the rim and 3-5 m deep (rim to bed at
+# most 12 m: above the channel floors, which are not capped under water).
+[stage.cenotes]
+radius_min_cm = 750
+radius_max_cm = 1500
+drop_min_cm = 400
+drop_max_cm = 700
+depth_min_cm = 300
+depth_max_cm = 500
+
+# Ruins of the world before (generation.md §16): placement sets of
+# layout programs, fitted to the ground and weathered. Each set's
+# palette maps the layout's roles to material chains, new to ruined.
+[[stage]]
+kind = "structures"
+spawn_clear_m = 120
+decay_permille = 1000
+# A crater's centre ages a ruin twice as much (the Scar's blast).
+scar_decay_permille = 1000
+
+[[stage.set]]
+name = "waystone_ring"
+layout = "waystone_ring"
+salt = 101
+spacing_m = 360
+separation_m = 140
+chance_permille = 450
+size = "small"
+max_extent_m = 9
+biomes = ["meadow", "steppe", "tundra", "savanna", "alpine", "forest", "taiga", "badlands", "desert"]
+max_relief_cm = 220
+water_clear_m = 4
+fade_cm = 300
+age_permille = [450, 950]
+moss_permille = 600
+vine_permille = 0
+
+[stage.set.palette]
+stone = ["stone", "stone_cracked", "stone_shattered"]
+altar = ["polished_stone", "stone_cracked", "stone_shattered"]
+moss = ["moss"]
+rubble = ["gravel", "stone_shattered"]
+
+[[stage.set]]
+name = "farmstead"
+layout = "farmstead"
+salt = 202
+spacing_m = 420
+separation_m = 160
+chance_permille = 500
+size = "small"
+max_extent_m = 17
+biomes = ["meadow", "steppe", "savanna", "forest", "riverlands", "swamp", "taiga", "tundra"]
+max_relief_cm = 260
+water_clear_m = 5
+fade_cm = 450
+age_permille = [450, 900]
+moss_permille = 450
+vine_permille = 180
+
+[stage.set.palette]
+wall = ["stone", "stone_cracked", "stone_shattered"]
+timber = ["wood", "wood_dented", "wood_split"]
+boards = ["plank", "plank_split", "wood_split"]
+roof = ["plank_split", "wood_dented"]
+floor = ["plank", "plank_split", "dirt_loose"]
+soil = ["dirt_loose", "dirt"]
+moss = ["moss"]
+vine = ["vine"]
+rubble = ["gravel", "stone_shattered", "dirt_loose"]
+
+[[stage.set]]
+name = "broken_bridge"
+layout = "broken_bridge"
+salt = 303
+spacing_m = 300
+separation_m = 90
+chance_permille = 1000
+size = "medium"
+max_extent_m = 34
+biomes = []
+max_relief_cm = 600
+water_clear_m = 0
+fade_cm = 500
+age_permille = [300, 700]
+moss_permille = 500
+vine_permille = 250
+
+[stage.set.params]
+depth_min_cm = 800
+
+[stage.set.palette]
+wall = ["stone", "stone_cracked", "stone_shattered"]
+paving = ["polished_stone", "stone_cracked", "gravel"]
+trim = ["polished_stone", "stone", "stone_cracked"]
+moss = ["moss"]
+vine = ["vine"]
+rubble = ["gravel", "stone_shattered"]
+
+[[stage.set]]
+name = "shattered_cathedral"
+layout = "shattered_cathedral"
+salt = 404
+spacing_m = 1100
+separation_m = 400
+chance_permille = 800
+size = "medium"
+max_extent_m = 36
+biomes = ["meadow", "steppe", "forest", "savanna", "riverlands", "taiga", "tundra", "alpine", "badlands", "desert"]
+exclude = [{ set = "farmstead", within_m = 150 }]
+max_relief_cm = 450
+water_clear_m = 8
+fade_cm = 700
+age_permille = [400, 800]
+moss_permille = 550
+vine_permille = 220
+
+[stage.set.palette]
+wall = ["white_stone", "white_stone", "limestone", "stone_cracked"]
+trim = ["marble", "white_stone", "stone_cracked"]
+roof = ["white_stone", "stone_cracked"]
+floor = ["marble", "polished_stone", "stone_cracked", "dirt_loose"]
+glass = ["stained_glass_blue", "stained_glass_red", "stained_glass_yellow", "stained_glass_violet"]
+moss = ["moss"]
+vine = ["vine"]
+rubble = ["limestone", "white_stone", "stone_cracked"]

@@ -1,0 +1,43 @@
+# How foliage moves in the wind (docs/systems/wind.md §6,
+# wind-math.md §8-§10). Displacements are level 0 voxels (1/16 m),
+# whole voxels on screen; the wind's own settings (speed, gusts,
+# turbulence) are the world's. `blade`: materials flagged "blade";
+# `tree`: materials flagged "tree" (materials.toml).
+# In the far field, the `level1_*` keys move level 1 (60-120 m) and
+# the `shimmer*` keys modulate distant grass albedo.
+
+flutter_voxels_per_ms = 0.5
+flutter_period_s = 1.5
+shimmer = 0.15
+shimmer_from_m = 10.0
+shimmer_full_m = 25.0
+shimmer_period_s = 1.4
+shimmer_cell_m = 1.0
+
+[blade]
+gust_voxels_per_ms = 0.8
+turbulence_voxels_per_ms = 1.0
+swing_voxels_per_ms = 0.15
+swing_period_s = 1.4
+swing_cell_m = 3.0
+phase_jitter = 0.3
+height_m = 0.5
+curve = "linear"
+max_voxels = 3
+level1_gain = 1.5
+level1_phase_jitter = 0.6
+level1_height_m = 0.0625
+
+[tree]
+gust_voxels_per_ms = 0.5
+turbulence_voxels_per_ms = 0.6
+swing_voxels_per_ms = 0.4
+swing_period_s = 4.0
+swing_cell_m = 6.0
+phase_jitter = 0.0
+height_m = 8.0
+curve = "quadratic"
+max_voxels = 4
+level1_gain = 1.0
+level1_phase_jitter = 0.0
+level1_height_m = 8.0

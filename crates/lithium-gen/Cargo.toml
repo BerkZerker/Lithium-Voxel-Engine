@@ -1,0 +1,30 @@
+[package]
+name = "lithium-gen"
+description = "Lithium procedural world generation: terrain, caves, grass, flowers, trees"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+# The default content pack's world for the workspace's tests
+# (`lithium_gen::testutil`, enabled as a dev-dependency feature).
+testutil = ["lithium-core/testutil"]
+
+[dependencies]
+lithium-core.workspace = true
+glam.workspace = true
+libm.workspace = true
+serde.workspace = true
+log.workspace = true
+thiserror.workspace = true
+# generator.toml parser.
+toml.workspace = true
+
+[dev-dependencies]
+lithium-core = { workspace = true, features = ["testutil"] }

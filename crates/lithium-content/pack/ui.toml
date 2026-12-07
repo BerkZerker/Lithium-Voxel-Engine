@@ -1,0 +1,61 @@
+# The default pack's menus and HUD (docs/systems/gui.md "Theme",
+# docs/systems/extending.md "The menus' theme"). Colours are sRGB
+# "#rrggbb" or "#rrggbbaa" (straight alpha); sizes are points. Unknown
+# keys are refused. The F1 overlay, the A/B panel and the other dev
+# windows keep the toolkit's own look.
+
+title = "Lithium"
+subtitle = "a micro-voxel world"
+# A .ttf or .otf inside this directory for the menus and HUD; "" keeps
+# the built-in font. The game's name on the title screen uses logo_font.
+# Both are OFL fonts (fonts/README.md).
+font = "fonts/ChakraPetch-Medium.ttf"
+logo_font = "fonts/Silkscreen-Bold.ttf"
+
+# Solid dark grey boxes in a square, crisp brown groove (two bands, lit
+# from the top right); a lighter brown groove under the pointer, a faded
+# gold one for what is selected or pressed. In the sharp style the fill
+# never changes: panel_border is the groove's light tone (the dark one
+# is derived) and button_hover its hover colour.
+[colors]
+backdrop = "#0a070540"
+panel = "#262626"
+panel_border = "#7a5636"
+text = "#efe6d4"
+text_weak = "#b3a68f"
+accent = "#9c8148"
+button = "#262626"
+button_hover = "#9b7247"
+button_active = "#1a1612"
+field = "#262626"
+warning = "#d0924a"
+error = "#d0665c"
+# The HUD: the top line's and hotbar's fill, their text, the selected
+# slot's outline.
+hud_panel = "#262626"
+hud_text = "#efe6d4"
+hud_selected = "#9c8148"
+
+[shape]
+# flat (rounded) or sharp (square, crisp edges).
+style = "sharp"
+# Every size of the menus and HUD times this.
+scale = 1.25
+# Flat only.
+panel_radius = 8.0
+button_radius = 6.0
+# The outline: 3 points at scale 1.25.
+border_width = 2.4
+
+[spacing]
+item = [8.0, 7.0]
+button_padding = [14.0, 6.0]
+panel_margin = 20.0
+menu_width = 480.0
+
+[text]
+title = 64.0
+heading = 24.0
+body = 15.0
+button = 17.0
+small = 12.0

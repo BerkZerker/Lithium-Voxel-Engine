@@ -1,0 +1,4 @@
+# The content pack's identity: saves record it and refuse to load into a
+# run with another pack or version.
+name = "default"
+version = "1"

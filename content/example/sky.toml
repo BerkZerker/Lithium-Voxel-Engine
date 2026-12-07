@@ -1,0 +1,45 @@
+# The sky and the time of day (docs/systems/lighting.md "Sun and
+# sky", docs/systems/simulation.md "Time of day"). [time] starts a
+# new world's clock (world state: the hour then changes only through
+# the SetTime and SetDayLength commands); the rest is how the sky is
+# drawn. +X is east, +Z south, +Y up; heights in metres above the
+# world's y = 0.
+
+[time]
+day_length_s = 1440
+start_hour = 9.0
+
+[sun]
+latitude_deg = 35.0
+declination_deg = 0.0
+
+[moon]
+intensity = 0.02
+color = [0.75, 0.85, 1.0]
+radius_deg = 0.6
+
+[stars]
+intensity = 1.0
+density = 0.35
+
+[clouds]
+cell_m = 2.0
+altitude_m = 120.0
+height_cells = 128
+coverage = 0.45
+scale_cells = [128, 24]
+erosion = 0.6
+erosion_cells = [8, 2]
+base_lift_cells = 8
+density = 2.0
+light_density = 0.1
+albedo = 1.0
+white = 0.6
+wind_factor = 1.0
+ambient = 1.5
+shadow = 0.06
+seed = 1
+reach = 1.0
+
+[exposure]
+floor_ev = -6.0

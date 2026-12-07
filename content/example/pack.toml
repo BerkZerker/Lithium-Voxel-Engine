@@ -1,0 +1,9 @@
+# The example content pack: a minimal pack that exercises the engine's
+# systems in one small world (generic materials, a rolling meadow with
+# oaks, ponds and a sea, caves, crystal spires that grow back by a data
+# rule, two extra tools, a filtered-noise crystal hum). A game ships its
+# own pack (docs/systems/extending.md); run another with
+#   cargo run --release -p lithium-app -- --content DIR
+# Saves and recordings made with it refuse to load with another pack.
+name = "example"
+version = "2"

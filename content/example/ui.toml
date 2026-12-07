@@ -1,0 +1,46 @@
+# The example pack's menus and HUD: the engine's plain default theme
+# written out (docs/systems/extending.md "The menus' theme"). Colours are
+# sRGB "#rrggbb" or "#rrggbbaa"; sizes are points. Unknown keys are
+# refused; keys a ui.toml leaves out get these values.
+
+title = ""
+subtitle = ""
+font = ""
+logo_font = ""
+
+[colors]
+backdrop = "#0000006e"
+panel = "#121418eb"
+panel_border = "#ffffff28"
+text = "#e6e6e6"
+text_weak = "#969aa0"
+accent = "#6ea0e6"
+button = "#282c34"
+button_hover = "#383e48"
+button_active = "#506ea0"
+field = "#0c0d10"
+warning = "#f0c850"
+error = "#f0645a"
+hud_panel = "#00000096"
+hud_text = "#ebebe6"
+hud_selected = "#ffffff"
+
+[shape]
+style = "flat"
+scale = 1.0
+panel_radius = 6.0
+button_radius = 4.0
+border_width = 1.0
+
+[spacing]
+item = [8.0, 6.0]
+button_padding = [12.0, 5.0]
+panel_margin = 16.0
+menu_width = 460.0
+
+[text]
+title = 36.0
+heading = 22.0
+body = 15.0
+button = 16.0
+small = 12.0

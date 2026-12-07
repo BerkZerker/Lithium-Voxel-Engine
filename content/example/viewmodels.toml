@@ -1,0 +1,4 @@
+# The held view: the hand tools drawn in first person
+# (docs/systems/view-model.md, view-model-math.md). The example pack
+# draws nothing in the hands: no [[model]], [[animation]] or [[item]]
+# rows. A pack ships this file even empty.

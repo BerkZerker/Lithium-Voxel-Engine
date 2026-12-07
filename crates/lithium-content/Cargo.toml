@@ -1,0 +1,33 @@
+[package]
+name = "lithium-content"
+description = "Lithium content packs: the materials, generator stages, rules and tools a game ships, with the default pack built in"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# The foliage test loads the example pack (content/example), which is not
+# part of this crate.
+exclude = [
+    "tests/foliage_reach.rs",
+]
+
+[dependencies]
+lithium-core.workspace = true
+lithium-gen.workspace = true
+lithium-sim.workspace = true
+lithium-audio.workspace = true
+lithium-entity.workspace = true
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+lithium-gen = { workspace = true, features = ["testutil"] }
+lithium-core = { workspace = true, features = ["testutil"] }
+glam.workspace = true
